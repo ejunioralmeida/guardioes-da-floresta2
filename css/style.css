@@ -1,0 +1,302 @@
+/* =====================================================================
+   GUARDIÕES DA FLORESTA - folha de estilo externa
+   Sumário (critérios da Nota 2):
+   1. Variáveis e base (identidade visual, box-sizing, seletores de elemento)
+   2. Cabeçalho e menu (position: sticky + Flexbox)
+   3. Tela inicial com vídeo (position: absolute)
+   4. Seções e cards transparentes (CSS Grid + box model)
+   5. Tabela, formulários e componentes (seletores de atributo e combinadores)
+   6. Estados :hover e :focus
+   7. Rodapé
+   8. Responsividade (media queries)
+   9. Impressão (@media print)
+   ===================================================================== */
+
+/* ---------- 1. Variáveis e base ---------- */
+:root {
+  --verde-noite: #07190f;
+  --verde-mata: #12351f;
+  --verde-folha: #b9e08f;
+  --creme: #f5f7ec;
+  --texto-suave: #dbe5d3;
+  --alerta: #ffd27a;
+  --vidro: rgba(255, 255, 255, 0.09);        /* fundo transparente dos cards */
+  --vidro-borda: rgba(255, 255, 255, 0.22);
+  --raio: 18px;
+}
+
+/* box-sizing: padding e borda entram no cálculo da largura */
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  color: var(--creme);
+  background: linear-gradient(160deg, var(--verde-mata), var(--verde-noite) 55%);
+  background-color: var(--verde-noite);
+  min-height: 100vh;
+}
+
+h1, h2, h3 { line-height: 1.2; margin: 0 0 0.75rem; }
+h1 { font-size: clamp(2rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.5rem, 3.5vw, 2.1rem); }
+h3 { font-size: 1.2rem; color: var(--verde-folha); }
+p  { margin: 0 0 1rem; }
+a  { color: var(--verde-folha); }
+img { max-width: 100%; height: auto; display: block; }
+
+/* Link para pular o menu: só aparece quando recebe o foco pelo teclado */
+.pular { position: absolute; left: -999px; }
+.pular:focus { left: 1rem; top: 1rem; z-index: 100; background: var(--creme); color: var(--verde-noite); padding: 0.5rem 1rem; }
+
+/* ---------- 2. Cabeçalho e menu ---------- */
+.topo {
+  position: sticky;              /* o menu acompanha a rolagem */
+  top: 0;
+  z-index: 10;
+  display: flex;                 /* FLEXBOX: marca de um lado, menu do outro */
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem max(1rem, calc((100% - 1100px) / 2));
+  background: rgba(7, 25, 15, 0.82);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--vidro-borda);
+}
+.marca { font-weight: 800; color: var(--creme); text-decoration: none; }
+
+.topo nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.topo nav a {
+  display: block;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  color: var(--creme);
+  text-decoration: none;
+  background: var(--vidro);
+}
+/* Seletor de atributo: destaca a página atual */
+.topo nav a[aria-current="page"] { background: var(--verde-folha); color: var(--verde-noite); font-weight: 700; }
+
+/* ---------- 3. Tela inicial com vídeo ---------- */
+main > .hero {
+  max-width: none;               /* ocupa a largura toda da tela */
+  position: relative;            /* referência para o vídeo e o véu */
+  display: flex;
+  align-items: center;
+  min-height: 82vh;
+  padding: 3rem max(1rem, calc((100% - 1100px) / 2));
+  overflow: hidden;
+  /* Ilustração exibida enquanto não houver vídeo */
+  background: url("../img/floresta.svg") center bottom / cover no-repeat;
+}
+.hero video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+/* PSEUDOELEMENTO: véu escuro sobre o vídeo para garantir o contraste */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(3, 14, 8, 0.85), rgba(3, 14, 8, 0.35));
+}
+.hero-conteudo { position: relative; z-index: 1; max-width: 640px; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
+.chamada { color: var(--verde-folha); text-transform: uppercase; letter-spacing: 0.15em; font-weight: 700; font-size: 0.9rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
+
+/* ---------- 4. Seções e cards transparentes ---------- */
+main > section { max-width: 1132px; margin: 0 auto; padding: 2.5rem 1rem; }   /* combinador filho ">" */
+
+.cabecalho-pagina { max-width: 1132px; margin: 0 auto; padding: 2.5rem 1rem 0; }
+.indice { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; }
+
+/* CSS GRID: colunas que se ajustam à largura disponível */
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  position: relative;            /* referência para o selo */
+  background: var(--vidro);      /* card transparente */
+  backdrop-filter: blur(8px);
+  border: 1px solid var(--vidro-borda);
+  border-radius: var(--raio);
+  padding: 1.5rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.card p:last-child, .card ul:last-child { margin-bottom: 0; }
+
+/* Selo posicionado sobre o card */
+.selo {
+  position: absolute;
+  top: -0.7rem;
+  right: 1rem;
+  padding: 0.1rem 0.7rem;
+  border-radius: 999px;
+  background: var(--alerta);
+  color: #2b1d00;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+.numero { display: block; font-size: 2rem; font-weight: 800; color: var(--verde-folha); }
+
+/* PSEUDOELEMENTO: folhinha decorativa antes dos títulos de seção */
+main > section > h2::before {
+  content: "";
+  display: inline-block;
+  width: 0.7em;
+  height: 0.7em;
+  margin-right: 0.45em;
+  background: var(--verde-folha);
+  border-radius: 0 100% 0 100%;
+}
+
+/* Etapas numeradas do manejo */
+.etapas { counter-reset: etapa; list-style: none; padding: 0; }
+.etapas li { counter-increment: etapa; }
+.etapas li::before {
+  content: counter(etapa);
+  display: inline-grid;
+  place-items: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.75rem;
+  border-radius: 50%;
+  background: var(--verde-folha);
+  color: var(--verde-noite);
+  font-weight: 800;
+}
+
+blockquote { margin: 0; padding-left: 1.25rem; border-left: 4px solid var(--verde-folha); font-size: 1.3rem; }
+
+/* ---------- 5. Tabela, formulários e componentes ---------- */
+table { width: 100%; border-collapse: collapse; background: var(--vidro); border-radius: var(--raio); overflow: hidden; }
+caption { text-align: left; padding-bottom: 0.5rem; color: var(--texto-suave); }
+th, td { padding: 0.75rem 1rem; text-align: left; border-bottom: 1px solid var(--vidro-borda); vertical-align: top; }
+thead th { color: var(--verde-folha); }
+
+label { display: block; font-weight: 600; margin-bottom: 0.3rem; }
+input, select, textarea {
+  width: 100%;
+  max-width: 100%;
+  padding: 0.7rem 0.9rem;
+  font: inherit;
+  color: var(--creme);
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--vidro-borda);
+  border-radius: 10px;
+}
+select option { background: var(--verde-noite); }
+input[type="checkbox"] { width: auto; margin-right: 0.5rem; }      /* seletor de atributo */
+input[aria-invalid="true"], select[aria-invalid="true"], textarea[aria-invalid="true"] { border: 2px solid var(--alerta); }
+label + input { margin-bottom: 0.25rem; }                          /* combinador irmão adjacente "+" */
+
+.campo { margin-bottom: 1rem; }
+.erro { display: block; color: var(--alerta); font-size: 0.95rem; }
+.resultado { min-height: 1.6em; margin-top: 1rem; font-weight: 600; color: var(--verde-folha); }
+.estreito { max-width: 680px; }
+
+.botao {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  border: 2px solid var(--verde-folha);
+  border-radius: 999px;
+  background: var(--verde-folha);
+  color: var(--verde-noite);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao.secundario { background: transparent; color: var(--creme); }
+
+details { margin-bottom: 0.75rem; }
+summary { cursor: pointer; font-weight: 700; }
+audio { width: 100%; }
+figure { margin: 0; }
+figure img { width: 100%; aspect-ratio: 16 / 10; object-fit: contain; }
+
+/* ---------- 6. Estados :hover e :focus ---------- */
+.topo nav a:hover { background: rgba(185, 224, 143, 0.3); }
+.topo nav a[aria-current="page"]:hover { background: var(--creme); }
+.botao:hover { background: var(--creme); color: var(--verde-noite); transform: translateY(-2px); }
+a.card { color: inherit; text-decoration: none; display: block; }
+.card:hover { border-color: var(--verde-folha); }
+a.card:hover { transform: translateY(-4px); }
+tbody tr:hover { background: rgba(185, 224, 143, 0.12); }
+
+a:focus-visible, a:focus, button:focus, input:focus, select:focus, textarea:focus, summary:focus {
+  outline: 3px solid var(--alerta);
+  outline-offset: 2px;
+}
+
+/* ---------- 7. Rodapé ---------- */
+.rodape {
+  margin-top: 3rem;
+  padding: 2rem max(1rem, calc((100% - 1100px) / 2));
+  border-top: 1px solid var(--vidro-borda);
+  color: var(--texto-suave);
+  font-size: 0.95rem;
+}
+
+/* [hidden] precisa vencer as regras de display definidas acima */
+[hidden] { display: none !important; }
+
+/* ---------- 8. Responsividade ---------- */
+/* CELULAR (até 700px) */
+@media (max-width: 700px) {
+  .topo { justify-content: center; }
+  .topo nav ul { justify-content: center; }
+  .topo nav a { padding: 0.3rem 0.7rem; font-size: 0.95rem; }
+  html { scroll-padding-top: 10rem; }
+  main > .hero { min-height: 70vh; }
+  .acoes .botao { width: 100%; text-align: center; }
+
+  /* A tabela vira uma lista de blocos, sem rolagem horizontal */
+  thead { position: absolute; left: -999px; }
+  table, caption, tbody, tr, th, td { display: block; width: 100%; }
+  tr { padding: 0.75rem 0; border-bottom: 2px solid var(--verde-folha); }
+  th, td { border: 0; padding: 0.25rem 1rem; }
+  td::before { content: attr(data-rotulo) ": "; font-weight: 700; color: var(--verde-folha); }
+}
+
+/* COMPUTADOR (a partir de 701px) */
+@media (min-width: 701px) {
+  .duas-colunas { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Quem prefere menos animação no sistema operacional */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .botao:hover, a.card:hover { transform: none; }
+}
+
+/* ---------- 9. Impressão ---------- */
+@media print {
+  /* Oculta navegação e elementos que não fazem sentido no papel */
+  .topo, nav, .pular, .acoes, video, audio, button, .rodape nav, .indice { display: none !important; }
+
+  body { background: #fff; color: #000; font-size: 11pt; }
+  h1, h2, h3, p, a, th, td, caption, .chamada, .numero, .rodape, .resultado { color: #000 !important; text-shadow: none !important; }
+  main > .hero { min-height: 0; padding: 0; background: none; }
+  .hero::after { display: none; }
+  .card, table { background: none; box-shadow: none; border: 1px solid #999; backdrop-filter: none; }
+  .card, figure, tr { break-inside: avoid; }
+}

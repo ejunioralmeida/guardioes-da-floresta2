@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  PÁGINA INICIAL
+  Apresenta o tema, o público do site e os caminhos de navegação.
+  Recursos: vídeo de fundo (js/config.js), botão de pausa, cards
+  transparentes em CSS Grid.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Conheça a Floresta Amazônica, suas espécies e o manejo florestal sustentável.">
+  <title>Início – Guardiões da Floresta</title>
+  <!-- CSS externo compartilhado por todas as páginas -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- JavaScript externo; "defer" executa depois que o HTML é lido -->
+  <script src="js/config.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Link de acessibilidade para ir direto ao conteúdo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO: marca e menu (fixo no topo, organizado com Flexbox) -->
+  <header class="topo">
+    <a class="marca" href="index.html">Guardiões da Floresta</a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html" aria-current="page">Início</a></li>
+        <li><a href="especies.html">Espécies</a></li>
+        <li><a href="manejo.html">Manejo Florestal</a></li>
+        <li><a href="midia.html">Mídia</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="conteudo">
+    <!-- TELA INICIAL: o vídeo de fundo é configurado em js/config.js -->
+    <section class="hero" aria-labelledby="titulo">
+      <video id="video-fundo" muted autoplay loop playsinline preload="metadata" aria-hidden="true" hidden></video>
+      <div class="hero-conteudo">
+        <p class="chamada">Conhecer para conservar</p>
+        <h1 id="titulo">Guardiões da Floresta</h1>
+        <p>Descubra as árvores da <strong>Amazônia</strong> e aprenda como a floresta pode gerar renda e continuar de pé.</p>
+        <div class="acoes">
+          <a class="botao" href="especies.html">Começar pelas espécies</a>
+          <a class="botao secundario" href="manejo.html">Entender o manejo</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Apresentação do tema e do público -->
+    <section>
+      <h2>Sobre o projeto</h2>
+      <p>Este site explica a floresta amazônica e o manejo florestal em linguagem simples. Foi feito para estudantes e para quem quer começar a entender o assunto.</p>
+    </section>
+
+    <!-- Cards clicáveis organizados com CSS Grid -->
+    <section>
+      <h2>Por onde começar</h2>
+      <div class="grade">
+        <a class="card" href="especies.html"><h3>1. Conheça as árvores</h3><p>Cinco espécies, seus usos e cuidados.</p></a>
+        <a class="card" href="manejo.html"><h3>2. Entenda o manejo</h3><p>Do inventário ao monitoramento, passo a passo.</p></a>
+        <a class="card" href="midia.html"><h3>3. Veja e ouça</h3><p>Ilustrações e sons da floresta.</p></a>
+      </div>
+    </section>
+
+    <section>
+      <h2>Por que a floresta importa?</h2>
+      <div class="grade">
+        <article class="card">
+          <h3>Clima</h3>
+          <p>As árvores guardam carbono e devolvem água à atmosfera, o que influencia as chuvas.</p>
+        </article>
+        <article class="card">
+          <h3>Biodiversidade</h3>
+          <p>Plantas, animais e fungos dependem uns dos outros. Perder uma espécie pode afetar várias.</p>
+        </article>
+        <article class="card">
+          <h3>Sustento</h3>
+          <p>Castanha, açaí, látex e madeira manejada geram renda para quem vive na região.</p>
+        </article>
+      </div>
+    </section>
+
+    <section>
+      <h2>Três números do manejo</h2>
+      <div class="grade">
+        <article class="card">
+          <h3>Ciclo de corte</h3>
+          <p><span class="numero">25 a 35 anos</span>Intervalo inicial quando há máquinas para arrastar as toras.</p>
+        </article>
+        <article class="card">
+          <h3>Corte máximo</h3>
+          <p><span class="numero">30 m³/ha</span>Limite nesse sistema, com ciclo de 35 anos.</p>
+        </article>
+        <article class="card">
+          <h3>Diâmetro mínimo</h3>
+          <p><span class="numero">50 cm</span>Vale para espécies sem um diâmetro próprio definido.</p>
+        </article>
+      </div>
+      <p>Fonte: <a href="https://www.legisweb.com.br/legislacao/?id=111081" target="_blank" rel="noopener noreferrer">Resolução CONAMA 406/2009 (abre em nova aba)</a>.</p>
+    </section>
+
+    <section>
+      <h2>Uma frase para refletir</h2>
+      <div class="card">
+        <blockquote><p>Cuidar da floresta hoje é garantir água, ar limpo e sustento para as próximas gerações.</p></blockquote>
+        
+      </div>
+    </section>
+  </main>
+
+  <!-- RODAPÉ: identificação do projeto, contato e créditos -->
+  <footer class="rodape">
+    <p><strong>Guardiões da Floresta</strong> – Projeto de Introdução ao Desenvolvimento Web (UNEMAT, 2026.2).</p>
+    <!-- PREENCHER: nomes de todos os integrantes do grupo -->
+    <p>Discente: Elielson Junior.</p>
+    <p>Dúvidas e sugestões: <a href="contato.html">página de contato</a>.</p>
+  </footer>
+</body>
+</html>

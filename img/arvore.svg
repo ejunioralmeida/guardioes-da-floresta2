@@ -1,0 +1,6 @@
+<!-- Ilustração própria do projeto: árvore com copa, tronco e raízes -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 375">
+<rect y="305" width="600" height="70" fill="#6b4a2b"/>
+<path d="M280 305 L288 160 H312 L320 305 C340 330 390 330 420 355 C370 340 330 345 308 322 L300 365 L292 322 C270 345 230 340 180 355 C210 330 260 330 280 305Z" fill="#8a5a33"/>
+<g fill="#4f9a52"><circle cx="300" cy="110" r="90"/><circle cx="215" cy="145" r="62"/><circle cx="385" cy="145" r="62"/></g>
+</svg>

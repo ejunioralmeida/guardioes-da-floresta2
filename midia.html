@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<!--
+  PÁGINA DE MÍDIA
+  Galeria de imagens e áudio com descrição em texto.
+-->
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Ilustrações e som da floresta.">
+  <title>Mídia – Guardiões da Floresta</title>
+  <!-- CSS externo compartilhado por todas as páginas -->
+  <link rel="stylesheet" href="css/style.css">
+  <!-- JavaScript externo; "defer" executa depois que o HTML é lido -->
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- Link de acessibilidade para ir direto ao conteúdo -->
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- CABEÇALHO: marca e menu (fixo no topo, organizado com Flexbox) -->
+  <header class="topo">
+    <a class="marca" href="index.html">Guardiões da Floresta</a>
+    <nav aria-label="Menu principal">
+      <ul>
+        <li><a href="index.html">Início</a></li>
+        <li><a href="especies.html">Espécies</a></li>
+        <li><a href="manejo.html">Manejo Florestal</a></li>
+        <li><a href="midia.html" aria-current="page">Mídia</a></li>
+        <li><a href="contato.html">Contato</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTEÚDO PRINCIPAL -->
+  <main id="conteudo">
+    <!-- Título e resumo: o visitante entende a página em uma frase -->
+    <div class="cabecalho-pagina">
+      <h1>Mídia</h1>
+      <p>Observe e escute a floresta.</p>
+    </div>
+
+    <!-- Galeria em Grid; cada imagem tem texto alternativo e legenda -->
+    <section>
+      <h2>Galeria</h2>
+      <div class="grade duas-colunas">
+        <figure class="card">
+          <img src="img/copa.tronco.jpeg" alt="Ilustração de uma árvore com tronco marrom, copa verde e raízes no solo" width="600" height="375">
+          <figcaption>Note a copa, o tronco e as raízes.</figcaption>
+        </figure>
+        <figure class="card">
+          <img src="media/acai.jpeg" alt="Ilustração de uma floresta ao amanhecer, com várias árvores e um rio" width="600" height="375">
+          <figcaption>O açaizeiro é uma palmeira tropical nativa da região amazônica, famosa pelo fruto do açaí e pela extração de palmito</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Som da floresta</h2>
+      <figure class="card estreito">
+        <figcaption>Som sintetizado de vento e pássaros (10 segundos).</figcaption>
+        <audio controls src="media/floresta.wav">Seu navegador não suporta áudio. <a href="media/floresta.wav">Baixe o arquivo</a>.</audio>
+        <details><summary>Descrição do áudio</summary><p>Vento suave entre as folhas, com pequenos cantos agudos de pássaros.</p></details>
+      </figure>
+    </section>
+
+    <!-- Próximo passo: conduz o visitante pelo site -->
+    <section>
+      <p class="acoes"><a class="botao" href="contato.html">Próximo: Contato</a></p>
+    </section>
+  </main>
+
+  <!-- RODAPÉ: identificação do projeto, contato e créditos -->
+  <footer class="rodape">
+    <p><strong>Guardiões da Floresta</strong> – Projeto de Introdução ao Desenvolvimento Web (UNEMAT, 2026.2).</p>
+    <!-- PREENCHER: nomes de todos os integrantes do grupo -->
+    <p>Discente: Elielson Junior.</p>
+    <p>Dúvidas e sugestões: <a href="contato.html">página de contato</a>.</p>
+  </footer>
+</body>
+</html>

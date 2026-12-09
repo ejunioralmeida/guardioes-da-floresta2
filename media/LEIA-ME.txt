@@ -1,0 +1,2 @@
+Coloque aqui o seu video com o nome video-fundo.mp4
+(ou altere o caminho em js/config.js).
