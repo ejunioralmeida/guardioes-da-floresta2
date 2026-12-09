@@ -1,126 +1,295 @@
 <!DOCTYPE html>
-<!--
-  PÁGINA DE MANEJO FLORESTAL
-  Etapas em cards numerados (pseudoelemento ::before), calculadora em
-  JavaScript e perguntas com <details>.
--->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Etapas, regras e benefícios do manejo florestal sustentável, com calculadora de área basal.">
-  <title>Manejo Florestal – Guardiões da Floresta</title>
-  <!-- CSS externo compartilhado por todas as páginas -->
+  <meta name="author" content="Elielson de Almeida Freitas Junior">
+  <meta name="theme-color" content="#08251a">
+  <title>Manejo florestal · Guardiões da Floresta</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- JavaScript externo; "defer" executa depois que o HTML é lido -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Link de acessibilidade para ir direto ao conteúdo -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: marca e menu (fixo no topo, organizado com Flexbox) -->
   <header class="topo">
-    <a class="marca" href="index.html">Guardiões da Floresta</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="especies.html">Espécies</a></li>
-        <li><a href="manejo.html" aria-current="page">Manejo Florestal</a></li>
-        <li><a href="midia.html">Mídia</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
-    </nav>
-  </header>
+    <div class="topo-interior">
+      <a class="marca" href="index.html">
+        <svg class="marca-icone" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M50 12C28 12 16 22 16 38c0 5 1 8 3 11 2-11 9-19 21-24-9 7-14 15-15 27 20 3 28-10 28-25 0-6-1-11-3-15z"/>
+        </svg>
+        <span class="marca-texto">Guardiões da Floresta</span>
+      </a>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main id="conteudo">
-    <!-- Título e resumo: o visitante entende a página em uma frase -->
-    <div class="cabecalho-pagina">
-      <h1>Manejo Florestal Sustentável</h1>
-      <p>Manejar é planejar o uso da floresta para que ela se recupere antes da próxima colheita.</p>
-      <nav class="indice" aria-label="Nesta página">
-        <a href="#etapas">Etapas</a>
-        <a href="#regras">Regras</a>
-        <a href="#calculo">Calculadora</a>
-        <a href="#beneficios">Benefícios</a>
-        <a href="#mitos">Mitos</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao-icone" aria-hidden="true"></span>
+        <span class="menu-botao-texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html">Espécies</a></li>
+          <li><a href="manejo.html" aria-current="page">Manejo</a></li>
+          <li><a href="midia.html">Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
       </nav>
     </div>
+  </header>
 
-    <section id="etapas">
-      <h2>Etapas, passo a passo</h2>
-      <ol class="grade etapas">
-        <li class="card"><h3>Inventariar</h3><p>Identificar, medir e mapear as árvores comerciais.</p></li>
-        <li class="card"><h3>Planejar</h3><p>Elaborar o <abbr title="Plano de Manejo Florestal Sustentável">PMFS</abbr>, com responsável técnico.</p></li>
-        <li class="card"><h3>Autorizar</h3><p>O órgão ambiental aprova o plano. Em Mato Grosso, em regra, a <abbr title="Secretaria de Estado de Meio Ambiente">SEMA</abbr>.</p></li>
-        <li class="card"><h3>Preparar</h3><p>Abrir estradas, pátios e trilhas causando o menor dano possível.</p></li>
-        <li class="card"><h3>Colher</h3><p>Cortar só as árvores selecionadas e rastrear cada tora.</p></li>
-        <li class="card"><h3>Monitorar</h3><p>Acompanhar a regeneração até o próximo ciclo.</p></li>
-      </ol>
-    </section>
-
-    <section id="regras">
-      <h2>Regras que protegem a floresta</h2>
-      <div class="card">
-        <ul>
-          <li>Manter pelo menos 10% das árvores de cada espécie que poderiam ser cortadas, com mínimo de três por 100 hectares.</li>
-          <li>Não cortar espécies com três ou menos árvores acima do diâmetro mínimo em 100 hectares.</li>
-          <li>Sem máquinas de arraste: até 10 m³ por hectare, com ciclo inicial de 10 anos.</li>
-        </ul>
+  <main id="conteudo">
+    <div class="cabecalho-pagina">
+      <div class="container">
+        <p class="etiqueta">Manejo florestal</p>
+        <h1>Usar a floresta sem derrubá-la</h1>
+        <p class="cabecalho-lead">
+          Manejar é planejar a colheita de madeira para que a floresta se recupere
+          antes da próxima retirada. O plano é feito por técnicos, aprovado pelo
+          órgão ambiental e acompanhado no campo.
+        </p>
+        <nav class="indice" aria-label="Nesta página">
+          <a href="#etapas">Etapas</a>
+          <a href="#regras">Regras</a>
+          <a href="#calculadora">Calculadora</a>
+          <a href="#beneficios">Benefícios</a>
+          <a href="#mitos">Mitos</a>
+        </nav>
       </div>
-    </section>
+    </div>
 
-    <!-- ÁREA DE INTERAÇÃO (JavaScript): calculadora com validação -->
-    <section id="calculo">
-      <h2>Calcule a área basal</h2>
-      <p>O <abbr title="Diâmetro à Altura do Peito">DAP</abbr> é o diâmetro do tronco a 1,30 m do solo. A fórmula é <code>g = π × DAP² / 40000</code>.</p>
-      <form id="calculadora" class="card estreito" novalidate>
-        <div class="campo">
-          <label for="dap">DAP em centímetros</label>
-          <input type="text" id="dap" inputmode="decimal" placeholder="Ex.: 60">
+    <!-- Etapas numeradas: o número vem de um pseudoelemento ::before -->
+    <section class="secao" id="etapas" aria-labelledby="etapas-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Passo a passo</p>
+          <h2 id="etapas-titulo">As seis etapas do manejo</h2>
+          <p class="secao-lead">Do levantamento das árvores ao acompanhamento da regeneração.</p>
         </div>
-        <button class="botao" type="submit">Calcular</button>
-        <p class="resultado" id="resultado-calculo" role="status"></p>
-      </form>
-    </section>
 
-    <section id="beneficios">
-      <h2>Benefícios</h2>
-      <div class="grade">
-        <article class="card">
-          <h3>Ambientais</h3>
-          <ul><li>Cobertura florestal mantida.</li><li>Solo e água protegidos.</li></ul>
-        </article>
-        <article class="card">
-          <h3>Sociais</h3>
-          <ul><li>Trabalho local.</li><li>Valorização de comunidades tradicionais.</li></ul>
-        </article>
-        <article class="card">
-          <h3>Econômicos</h3>
-          <ul><li>Renda contínua.</li><li>Produtos madeireiros e não madeireiros.</li></ul>
-        </article>
+        <ol class="grade grade-etapas etapas">
+          <li class="card">
+            <h3>Inventariar</h3>
+            <p>Identificar, medir e mapear as árvores comerciais da área.</p>
+          </li>
+          <li class="card">
+            <h3>Planejar</h3>
+            <p>Elaborar o <abbr title="Plano de Manejo Florestal Sustentável">PMFS</abbr>, com responsável técnico.</p>
+          </li>
+          <li class="card">
+            <h3>Autorizar</h3>
+            <p>O órgão ambiental aprova o plano. Em Mato Grosso, em regra, a <abbr title="Secretaria de Estado de Meio Ambiente">SEMA</abbr>.</p>
+          </li>
+          <li class="card">
+            <h3>Preparar</h3>
+            <p>Abrir estradas, pátios e trilhas causando o menor dano possível.</p>
+          </li>
+          <li class="card">
+            <h3>Colher</h3>
+            <p>Cortar só as árvores selecionadas e rastrear cada tora.</p>
+          </li>
+          <li class="card">
+            <h3>Monitorar</h3>
+            <p>Acompanhar a regeneração até o próximo ciclo de corte.</p>
+          </li>
+        </ol>
       </div>
     </section>
 
-    <section id="mitos">
-      <h2>Mito ou verdade?</h2>
-      <details class="card"><summary>"Manejo é o mesmo que desmatamento."</summary><p><strong>Mito.</strong> O desmatamento remove a floresta; o manejo colhe parte dela e a mantém.</p></details>
-      <details class="card"><summary>"Toda árvore grande pode ser cortada."</summary><p><strong>Mito.</strong> Há espécies protegidas e árvores que precisam permanecer.</p></details>
+    <!-- Regras que protegem a floresta -->
+    <section class="secao secao-alt" id="regras" aria-labelledby="regras-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Legislação</p>
+          <h2 id="regras-titulo">Regras que protegem a floresta</h2>
+          <p class="secao-lead">Trechos simplificados da Resolução CONAMA 406/2009.</p>
+        </div>
+
+        <div class="grade grade-2">
+          <div class="card">
+            <h3>Remanescentes</h3>
+            <ul class="lista-marcada">
+              <li>Manter pelo menos 10% das árvores de cada espécie que poderiam ser cortadas.</li>
+              <li>Nunca ficar abaixo de três árvores por 100 hectares.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Áreas sensíveis</h3>
+            <ul class="lista-marcada">
+              <li>Proteger margens de rios, nascentes e encostas íngremes.</li>
+              <li>Não cortar espécies raras ou ameaçadas.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Intensidade</h3>
+            <ul class="lista-marcada">
+              <li>Com máquinas de arraste: até 30 m³ por hectare.</li>
+              <li>Sem máquinas: até 10 m³ por hectare, com ciclo inicial de 10 anos.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Fiscalização</h3>
+            <ul class="lista-marcada">
+              <li>Cada tora recebe identificação e origem.</li>
+              <li>A produção é registrada no sistema do órgão ambiental.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <!-- Próximo passo: conduz o visitante pelo site -->
-    <section>
-      <p class="acoes"><a class="botao" href="midia.html">Próximo: Mídia</a></p>
+    <!-- ==========================================================
+         ÁREA DE INTERAÇÃO 2 (JavaScript): calculadora de área basal
+         ========================================================== -->
+    <section class="secao" id="calculadora" aria-labelledby="calc-titulo">
+      <div class="container calc-area">
+        <div class="calc-texto">
+          <p class="etiqueta">Calculadora</p>
+          <h2 id="calc-titulo">Calcule a área basal</h2>
+          <p>
+            A área basal (<abbr title="Área basal: soma das seções transversais dos troncos">g</abbr>)
+            indica quanto espaço os troncos ocupam. O técnico mede o
+            <abbr title="Diâmetro à Altura do Peito">DAP</abbr> a 1,30 m do solo
+            e aplica a fórmula:
+          </p>
+          <p class="formula"><code>g = π × DAP² ÷ 40 000</code></p>
+          <p class="ajuda">
+            DAP em centímetros e resultado em metros quadrados. A quantidade de
+            árvores serve para calcular o total da área.
+          </p>
+        </div>
+
+        <form class="card calculadora" id="form-calculadora" novalidate>
+          <div class="calc-campos">
+            <div class="campo">
+              <label for="dap">DAP em centímetros</label>
+              <input type="text" id="dap" name="dap" inputmode="decimal" placeholder="Ex.: 60">
+              <span class="erro" id="erro-dap"></span>
+            </div>
+            <div class="campo">
+              <label for="arvores">Quantidade de árvores</label>
+              <input type="number" id="arvores" name="arvores" min="1" max="100000" step="1" placeholder="Ex.: 20">
+              <span class="erro" id="erro-arvores"></span>
+            </div>
+          </div>
+
+          <div class="acoes">
+            <button class="botao" type="submit">Calcular</button>
+            <button class="botao botao-secundario" type="reset">Limpar</button>
+          </div>
+
+          <div class="resultado" id="resultado-calculo" role="status" aria-live="polite" hidden>
+            <p class="resultado-destaque"><span id="calc-g"></span> <small>m² por árvore</small></p>
+            <p id="calc-total"></p>
+            <p id="calc-parecer"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section class="secao secao-alt" id="beneficios" aria-labelledby="beneficios-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Resultados</p>
+          <h2 id="beneficios-titulo">Benefícios do manejo</h2>
+        </div>
+        <div class="grade grade-cards">
+          <article class="card">
+            <h3>Ambientais</h3>
+            <ul class="lista-marcada">
+              <li>Cobertura florestal mantida.</li>
+              <li>Solo e água protegidos.</li>
+              <li>Carbono estocado na vegetação.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Sociais</h3>
+            <ul class="lista-marcada">
+              <li>Trabalho local e qualificado.</li>
+              <li>Valorização de comunidades tradicionais.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3>Econômicos</h3>
+            <ul class="lista-marcada">
+              <li>Renda contínua, sem esperar a floresta acabar.</li>
+              <li>Produtos madeireiros e não madeireiros.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mitos e verdades com <details> -->
+    <section class="secao" id="mitos" aria-labelledby="mitos-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Mito ou verdade</p>
+          <h2 id="mitos-titulo">Dúvidas comuns</h2>
+          <p class="secao-lead">Clique em cada pergunta para ver a resposta.</p>
+        </div>
+
+        <div class="grade grade-2">
+          <details class="card">
+            <summary>"Manejo é o mesmo que desmatamento."</summary>
+            <p><strong>Mito.</strong> O desmatamento remove a floresta; o manejo colhe parte das árvores e mantém a vegetação e os serviços ambientais.</p>
+          </details>
+          <details class="card">
+            <summary>"Toda árvore grande pode ser cortada."</summary>
+            <p><strong>Mito.</strong> Há espécies protegidas, árvores que precisam permanecer e áreas onde o corte é proibido.</p>
+          </details>
+          <details class="card">
+            <summary>"A floresta se recupera sozinha depois do corte."</summary>
+            <p><strong>Parcialmente verdade.</strong> A regeneração natural existe, mas depende do planejamento: ciclo adequado, remanescentes e monitoramento.</p>
+          </details>
+          <details class="card">
+            <summary>"Manejo só dá madeira."</summary>
+            <p><strong>Mito.</strong> Castanha, açaí, látex e óleos são produtos não madeireiros que podem ser colhidos sem cortar a árvore.</p>
+          </details>
+        </div>
+
+        <p class="acoes">
+          <a class="botao" href="midia.html">Próximo: mídia</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <!-- RODAPÉ: identificação do projeto, contato e créditos -->
   <footer class="rodape">
-    <p><strong>Guardiões da Floresta</strong> – Projeto de Introdução ao Desenvolvimento Web (UNEMAT, 2026.2).</p>
-    <!-- PREENCHER: nomes de todos os integrantes do grupo -->
-     <p>Discente: Elielson Junior.</p>
-    <p>Dúvidas e sugestões: <a href="contato.html">página de contato</a>.</p>
+    <div class="container rodape-grade">
+      <div>
+        <p class="rodape-marca">Guardiões da Floresta</p>
+        <p class="rodape-texto">
+          Projeto da disciplina Introdução ao Desenvolvimento Web
+          (FACET-SNP-319), UNEMAT, 2026.2.
+        </p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Equipe</h2>
+        <p class="rodape-texto">Elielson de Almeida Freitas Junior</p>
+        <p class="rodape-texto">Discente responsável pelo projeto</p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Navegação</h2>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html">Espécies</a></li>
+          <li><a href="midia.html">Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape-creditos container">
+      © 2026 Guardiões da Floresta · Imagens: acervo do projeto e Wikimedia Commons
+      (créditos no README).
+    </p>
   </footer>
+
+  <a class="voltar-topo" id="voltar-topo" href="#conteudo" aria-label="Voltar ao início da página">
+    <span aria-hidden="true">↑</span>
+  </a>
 </body>
 </html>
