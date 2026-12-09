@@ -10,7 +10,7 @@ Website educativo sobre a **Floresta Amazônica**, suas espécies e o **manejo f
 
 | Integrante | Contribuição |
 | --- | --- |
-| Elielson de Almeida Freitas Junior | Projeto visual, estrutura HTML das cinco páginas, folha de estilo CSS (Flexbox, Grid, responsividade, impressão), funcionalidades em JavaScript (menu, filtro, calculadora e validação do formulário), textos, imagens, vídeo e README. |
+| Elielson de Almeida Freitas Junior | Projeto visual, estrutura HTML das cinco páginas, folha de estilo CSS (Flexbox, Grid, responsividade, impressão), funcionalidades em JavaScript (menu, filtro, calculadora, validação e envio do formulário), textos, imagens, vídeo e README. |
 
 Trabalho individual.
 

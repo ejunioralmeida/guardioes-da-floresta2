@@ -7,7 +7,7 @@
    2. Vídeo de fundo ............... evento: carregamento do arquivo
    3. Filtro de espécies ........... evento: digitação e clique nos chips
    4. Calculadora de área basal .... evento: envio do formulário
-   5. Validação do formulário ...... evento: envio e digitação
+   5. Validação e envio do formulário . evento: envio e digitação
    6. Botão de retorno ao topo ..... evento: rolagem da página
 
    Todas seguem o mesmo caminho: EVENTO -> LÓGICA -> ATUALIZAÇÃO DO DOM.
@@ -324,7 +324,7 @@ function iniciarCalculadora() {
 }
 
 /* ---------------------------------------------------------------------
-   5. VALIDAÇÃO DO FORMULÁRIO DE CONTATO (contato.html)
+   5. VALIDAÇÃO E ENVIO DO FORMULÁRIO DE CONTATO (contato.html)
    --------------------------------------------------------------------- */
 function iniciarContato() {
   const formulario = document.getElementById("form-contato");
