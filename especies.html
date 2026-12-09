@@ -1,173 +1,363 @@
 <!DOCTYPE html>
-<!--
-  PÁGINA DE ESPÉCIES
-  Tabela comparativa com filtro em JavaScript. No celular, o CSS
-  transforma cada linha da tabela em um bloco.
--->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Árvores da Amazônia: tabela com filtro, camadas da floresta e glossário.">
-  <title>Espécies – Guardiões da Floresta</title>
-  <!-- CSS externo compartilhado por todas as páginas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fichas de cinco espécies amazônicas (castanheira, seringueira, ipê-amarelo, mogno e açaizeiro), com filtro por uso e tabela comparativa.">
+  <meta name="author" content="Elielson de Almeida Freitas Junior">
+  <meta name="theme-color" content="#08251a">
+  <title>Espécies · Guardiões da Floresta</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- JavaScript externo; "defer" executa depois que o HTML é lido -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Link de acessibilidade para ir direto ao conteúdo -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: marca e menu (fixo no topo, organizado com Flexbox) -->
   <header class="topo">
-    <a class="marca" href="index.html">Guardiões da Floresta</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="especies.html" aria-current="page">Espécies</a></li>
-        <li><a href="manejo.html">Manejo Florestal</a></li>
-        <li><a href="midia.html">Mídia</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
-    </nav>
-  </header>
+    <div class="topo-interior">
+      <a class="marca" href="index.html">
+        <svg class="marca-icone" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M50 12C28 12 16 22 16 38c0 5 1 8 3 11 2-11 9-19 21-24-9 7-14 15-15 27 20 3 28-10 28-25 0-6-1-11-3-15z"/>
+        </svg>
+        <span class="marca-texto">Guardiões da Floresta</span>
+      </a>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main id="conteudo">
-    <!-- Título e resumo: o visitante entende a página em uma frase -->
-    <div class="cabecalho-pagina">
-      <h1>Espécies da Floresta</h1>
-      <p>Conheça cinco árvores amazônicas e saiba para que servem e que cuidados exigem.</p>
-      <nav class="indice" aria-label="Nesta página">
-        <a href="#camadas">Camadas</a>
-        <a href="#comparar">Tabela</a>
-        <a href="#fichas">Curiosidades</a>
-        <a href="#glossario">Glossário</a>
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao-icone" aria-hidden="true"></span>
+        <span class="menu-botao-texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html" aria-current="page">Espécies</a></li>
+          <li><a href="manejo.html">Manejo</a></li>
+          <li><a href="midia.html">Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
       </nav>
     </div>
+  </header>
 
-    <section id="camadas">
-      <h2>As camadas da floresta</h2>
-      <div class="grade">
-        <article class="card">
-          <h3>Emergentes</h3>
-          <p>Árvores que ultrapassam as demais.</p>
-        </article>
-        <article class="card">
-          <h3>Dossel</h3>
-          <p>O "teto" formado pelas copas.</p>
-        </article>
-        <article class="card">
-          <h3>Sub-bosque</h3>
-          <p>Pouca luz, arbustos e plantas jovens.</p>
-        </article>
-        <article class="card">
-          <h3>Solo</h3>
-          <p>Coberto pela serapilheira: folhas e galhos em decomposição.</p>
-        </article>
+  <main id="conteudo">
+    <!-- Cabeçalho da página: título, resumo e índice interno -->
+    <div class="cabecalho-pagina">
+      <div class="container">
+        <p class="etiqueta">Espécies</p>
+        <h1>Árvores da Floresta Amazônica</h1>
+        <p class="cabecalho-lead">
+          Cinco espécies muito citadas em projetos de manejo. Compare altura, uso
+          principal e cuidados, e use o filtro para encontrar a que você procura.
+        </p>
+        <nav class="indice" aria-label="Nesta página">
+          <a href="#camadas">Camadas da floresta</a>
+          <a href="#especies">Fichas das espécies</a>
+          <a href="#tabela">Tabela comparativa</a>
+          <a href="#glossario">Glossário</a>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Camadas da floresta em Grid -->
+    <section class="secao" id="camadas" aria-labelledby="camadas-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Estrutura</p>
+          <h2 id="camadas-titulo">As camadas da floresta</h2>
+          <p class="secao-lead">A luz que chega ao chão muda a cada nível da mata.</p>
+        </div>
+        <div class="grade grade-cards">
+          <article class="card">
+            <h3>Emergentes</h3>
+            <p>Árvores que ultrapassam o dossel e recebem luz direta, como a castanheira.</p>
+          </article>
+          <article class="card">
+            <h3>Dossel</h3>
+            <p>O "teto" formado pelas copas, onde vive boa parte dos animais.</p>
+          </article>
+          <article class="card">
+            <h3>Sub-bosque</h3>
+            <p>Pouca luz, arbustos, plântulas e palmeiras pequenas.</p>
+          </article>
+          <article class="card">
+            <h3>Solo</h3>
+            <p>Coberto pela serapilheira: folhas e galhos em decomposição que devolvem nutrientes.</p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- ÁREA DE INTERAÇÃO (JavaScript): filtro da tabela -->
-    <section id="comparar">
-      <h2>Compare as espécies</h2>
-      <div class="campo estreito">
-        <label for="filtro">Filtrar por nome, uso ou cuidado</label>
-        <input type="search" id="filtro" placeholder="Ex.: látex, madeira, açaí" autocomplete="off">
-        <p class="resultado" id="filtro-resultado" role="status"></p>
+    <!-- ==========================================================
+         ÁREA DE INTERAÇÃO 1 (JavaScript): filtro das espécies
+         ========================================================== -->
+    <section class="secao secao-alt" id="especies" aria-labelledby="especies-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Fichas</p>
+          <h2 id="especies-titulo">Filtre as espécies</h2>
+          <p class="secao-lead">
+            Digite parte do nome, do uso ou do cuidado e escolha uma categoria.
+            Os cartões são filtrados na hora.
+          </p>
+        </div>
+
+        <div class="filtros">
+          <div class="campo campo-busca">
+            <label for="filtro">Buscar por nome, uso ou cuidado</label>
+            <input type="search" id="filtro" name="filtro" autocomplete="off"
+                   placeholder="Ex.: látex, castanha, madeira">
+          </div>
+
+          <div class="chips" role="group" aria-label="Filtrar por categoria">
+            <button class="chip" type="button" data-categoria="todas" aria-pressed="true">Todas</button>
+            <button class="chip" type="button" data-categoria="madeireira" aria-pressed="false">Madeireiras</button>
+            <button class="chip" type="button" data-categoria="nao-madeireira" aria-pressed="false">Não madeireiras</button>
+            <button class="chip" type="button" data-categoria="protegida" aria-pressed="false">Protegidas</button>
+          </div>
+
+          <button class="link-botao" type="button" id="limpar-filtros" hidden>Limpar filtros</button>
+        </div>
+
+        <p class="status" id="filtro-status" role="status" aria-live="polite"></p>
+
+        <div class="grade grade-especies" id="lista-especies">
+          <article class="card especie" data-categoria="protegida">
+            <figure class="especie-foto">
+              <img src="img/castanheira.jpg"
+                   alt="Castanheira-real vista de baixo: tronco reto e grosso, de casca rugosa, com a copa alta contra o céu azul"
+                   width="1000" height="750">
+              <p class="selo">Protegida</p>
+            </figure>
+            <div class="especie-corpo">
+              <h3>Castanheira</h3>
+              <p class="cientifico"><em>Bertholletia excelsa</em></p>
+              <p>Árvore emergente, com copa ampla e frutos duros que guardam as castanhas-do-brasil.</p>
+              <dl class="ficha">
+                <dt>Altura</dt><dd>30 a 50 m</dd>
+                <dt>Uso</dt><dd>Castanha-do-brasil (não madeireiro)</dd>
+                <dt>Atenção</dt><dd>Corte proibido em floresta natural</dd>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card especie" data-categoria="nao-madeireira">
+            <figure class="especie-foto">
+              <img src="img/seringueira.jpg"
+                   alt="Tronco de seringueira com o corte de extração e uma tigela recolhendo o látex branco"
+                   width="1000" height="666">
+              <p class="selo">Não madeireira</p>
+            </figure>
+            <div class="especie-corpo">
+              <h3>Seringueira</h3>
+              <p class="cientifico"><em>Hevea brasiliensis</em></p>
+              <p>Fornece o látex que vira borracha natural. O corte é feito em espiral e repetido a cada poucos dias.</p>
+              <dl class="ficha">
+                <dt>Altura</dt><dd>20 a 30 m</dd>
+                <dt>Uso</dt><dd>Látex (borracha natural)</dd>
+                <dt>Atenção</dt><dd>Corte de madeira proibido em floresta natural</dd>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card especie" data-categoria="madeireira">
+            <figure class="especie-foto">
+              <img src="img/ipe-amarelo.jpg"
+                   alt="Galhos do ipê-amarelo cobertos de flores amarelas, contra o céu"
+                   width="1000" height="750">
+              <p class="selo">Madeireira</p>
+            </figure>
+            <div class="especie-corpo">
+              <h3>Ipê-amarelo</h3>
+              <p class="cientifico"><em>Handroanthus serratifolius</em></p>
+              <p>Famoso pela floração amarela e pela madeira muito resistente, usada em construção e paisagismo.</p>
+              <dl class="ficha">
+                <dt>Altura</dt><dd>até cerca de 30 m</dd>
+                <dt>Uso</dt><dd>Madeira e paisagismo</dd>
+                <dt>Atenção</dt><dd>Exportação controlada pela CITES</dd>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card especie" data-categoria="madeireira">
+            <figure class="especie-foto">
+              <img src="img/mogno.jpg"
+                   alt="Mogno adulto em floresta tropical, com tronco grosso e copa alta"
+                   width="1000" height="750">
+              <p class="selo">Madeireira</p>
+            </figure>
+            <div class="especie-corpo">
+              <h3>Mogno</h3>
+              <p class="cientifico"><em>Swietenia macrophylla</em></p>
+              <p>Madeira nobre muito procurada. A exploração intensa fez o comércio internacional passar a exigir controle.</p>
+              <dl class="ficha">
+                <dt>Altura</dt><dd>30 a 40 m</dd>
+                <dt>Uso</dt><dd>Madeira nobre (móveis e instrumentos)</dd>
+                <dt>Atenção</dt><dd>Comércio internacional controlado pela CITES</dd>
+              </dl>
+            </div>
+          </article>
+
+          <article class="card especie" data-categoria="nao-madeireira">
+            <figure class="especie-foto">
+              <img src="img/acaizal.jpg"
+                   alt="Açaizeiros com cachos de frutos escuros às margens de um rio, cercados por floresta"
+                   width="1100" height="825">
+              <p class="selo">Não madeireira</p>
+            </figure>
+            <div class="especie-corpo">
+              <h3>Açaizeiro</h3>
+              <p class="cientifico"><em>Euterpe oleracea</em></p>
+              <p>Palmeira que cresce em touceiras, comum em áreas alagadas. Produz o açaí e o palmito.</p>
+              <dl class="ficha">
+                <dt>Altura</dt><dd>12 a 20 m</dd>
+                <dt>Uso</dt><dd>Frutos (açaí) e palmito</dd>
+                <dt>Atenção</dt><dd>Manejar as touceiras para manter a produção</dd>
+              </dl>
+            </div>
+          </article>
+        </div>
+
+        <p class="vazio card" id="filtro-vazio" hidden>
+          <strong>Nenhuma espécie encontrada.</strong>
+          Tente outra palavra ou clique em "Limpar filtros".
+        </p>
       </div>
-      <table id="tabela-especies">
-        <caption>Espécies arbóreas amazônicas (dados aproximados)</caption>
-        <thead>
-          <tr>
-            <th scope="col">Nome popular</th>
-            <th scope="col">Nome científico</th>
-            <th scope="col">Altura</th>
-            <th scope="col">Principal uso</th>
-            <th scope="col">Atenção</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <th scope="row">Castanheira</th>
-            <td data-rotulo="Nome científico"><em>Bertholletia excelsa</em></td>
-            <td data-rotulo="Altura">30 a 50 m</td>
-            <td data-rotulo="Uso">Castanha-do-brasil</td>
-            <td data-rotulo="Atenção">Uso madeireiro proibido em floresta natural</td>
-          </tr>
-          <tr>
-            <th scope="row">Seringueira</th>
-            <td data-rotulo="Nome científico"><em>Hevea brasiliensis</em></td>
-            <td data-rotulo="Altura">20 a 30 m</td>
-            <td data-rotulo="Uso">Látex (borracha natural)</td>
-            <td data-rotulo="Atenção">Uso madeireiro proibido em floresta natural</td>
-          </tr>
-          <tr>
-            <th scope="row">Ipê-amarelo</th>
-            <td data-rotulo="Nome científico"><em>Handroanthus serratifolius</em></td>
-            <td data-rotulo="Altura">até cerca de 30 m</td>
-            <td data-rotulo="Uso">Madeira e paisagismo</td>
-            <td data-rotulo="Atenção">Exportação da madeira controlada pela CITES</td>
-          </tr>
-          <tr>
-            <th scope="row">Mogno</th>
-            <td data-rotulo="Nome científico"><em>Swietenia macrophylla</em></td>
-            <td data-rotulo="Altura">30 a 40 m</td>
-            <td data-rotulo="Uso">Madeira nobre</td>
-            <td data-rotulo="Atenção">Comércio internacional controlado pela CITES</td>
-          </tr>
-          <tr>
-            <th scope="row">Açaizeiro</th>
-            <td data-rotulo="Nome científico"><em>Euterpe oleracea</em></td>
-            <td data-rotulo="Altura">12 a 20 m</td>
-            <td data-rotulo="Uso">Frutos e palmito</td>
-            <td data-rotulo="Atenção">Manejar as touceiras para manter a produção</td>
-          </tr>
-        </tbody>
-      </table>
-      <p><abbr title="Convenção sobre o Comércio Internacional das Espécies da Flora e Fauna Selvagens em Perigo de Extinção">CITES</abbr> é o acordo que controla o comércio internacional para que ele não ameace as espécies.</p>
     </section>
 
-    <section id="fichas">
-      <h2>Curiosidades</h2>
-      <div class="grade duas-colunas">
-        <article class="card">
-          <span class="selo">Protegida</span>
-          <h3>Castanheira</h3>
-          <p>Abelhas de grande porte polinizam as flores, e cutias ajudam a espalhar as sementes.</p>
-        </article>
-        <article class="card">
-          <span class="selo">Controlado</span>
-          <h3>Mogno</h3>
-          <p>Foi tão explorado que hoje seu comércio exige controle rigoroso.</p>
-        </article>
+    <!-- Tabela comparativa: no celular, cada linha vira um bloco -->
+    <section class="secao" id="tabela" aria-labelledby="tabela-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Comparação</p>
+          <h2 id="tabela-titulo">Tabela comparativa</h2>
+          <p class="secao-lead">Dados aproximados, para estudo e consulta rápida.</p>
+        </div>
+
+        <div class="tabela-rolagem">
+          <table>
+            <caption>Espécies arbóreas amazônicas e suas principais informações</caption>
+            <thead>
+              <tr>
+                <th scope="col">Nome popular</th>
+                <th scope="col">Nome científico</th>
+                <th scope="col">Altura</th>
+                <th scope="col">Principal uso</th>
+                <th scope="col">Atenção</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Castanheira</th>
+                <td data-rotulo="Nome científico"><em>Bertholletia excelsa</em></td>
+                <td data-rotulo="Altura">30 a 50 m</td>
+                <td data-rotulo="Uso">Castanha-do-brasil</td>
+                <td data-rotulo="Atenção">Uso madeireiro proibido em floresta natural</td>
+              </tr>
+              <tr>
+                <th scope="row">Seringueira</th>
+                <td data-rotulo="Nome científico"><em>Hevea brasiliensis</em></td>
+                <td data-rotulo="Altura">20 a 30 m</td>
+                <td data-rotulo="Uso">Látex (borracha natural)</td>
+                <td data-rotulo="Atenção">Uso madeireiro proibido em floresta natural</td>
+              </tr>
+              <tr>
+                <th scope="row">Ipê-amarelo</th>
+                <td data-rotulo="Nome científico"><em>Handroanthus serratifolius</em></td>
+                <td data-rotulo="Altura">até cerca de 30 m</td>
+                <td data-rotulo="Uso">Madeira e paisagismo</td>
+                <td data-rotulo="Atenção">Exportação da madeira controlada pela CITES</td>
+              </tr>
+              <tr>
+                <th scope="row">Mogno</th>
+                <td data-rotulo="Nome científico"><em>Swietenia macrophylla</em></td>
+                <td data-rotulo="Altura">30 a 40 m</td>
+                <td data-rotulo="Uso">Madeira nobre</td>
+                <td data-rotulo="Atenção">Comércio internacional controlado pela CITES</td>
+              </tr>
+              <tr>
+                <th scope="row">Açaizeiro</th>
+                <td data-rotulo="Nome científico"><em>Euterpe oleracea</em></td>
+                <td data-rotulo="Altura">12 a 20 m</td>
+                <td data-rotulo="Uso">Frutos e palmito</td>
+                <td data-rotulo="Atenção">Manejar as touceiras para manter a produção</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p class="fonte">
+          <abbr title="Convenção sobre o Comércio Internacional das Espécies da Flora e Fauna Selvagens em Perigo de Extinção">CITES</abbr>
+          é o acordo que controla o comércio internacional para que ele não ameace as espécies.
+        </p>
       </div>
     </section>
 
-    <!-- Lista de definições com os termos técnicos -->
-    <section id="glossario">
-      <h2>Glossário</h2>
-      <dl class="card">
-        <dt><strong>Espécie nativa</strong></dt><dd>Ocorre naturalmente em determinada região.</dd>
-        <dt><strong>Polinizador</strong></dt><dd>Animal que leva pólen de uma flor a outra.</dd>
-        <dt><strong>Dispersor</strong></dt><dd>Animal ou agente que espalha sementes.</dd>
-        <dt><strong>Serapilheira</strong></dt><dd>Manta de folhas e galhos sobre o solo, que devolve nutrientes à terra.</dd>
-      </dl>
+    <!-- Glossário em lista de definições -->
+    <section class="secao secao-alt" id="glossario" aria-labelledby="glossario-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Vocabulário</p>
+          <h2 id="glossario-titulo">Glossário</h2>
+        </div>
+        <dl class="card glossario">
+          <dt>Espécie nativa</dt>
+          <dd>Ocorre naturalmente em determinada região.</dd>
+          <dt>Espécie emergente</dt>
+          <dd>Árvore que cresce acima do dossel da floresta.</dd>
+          <dt>Polinizador</dt>
+          <dd>Animal que leva pólen de uma flor a outra.</dd>
+          <dt>Dispersor</dt>
+          <dd>Animal ou agente que espalha sementes.</dd>
+          <dt>Serapilheira</dt>
+          <dd>Manta de folhas e galhos sobre o solo, que devolve nutrientes à terra.</dd>
+          <dt>DAP</dt>
+          <dd>Diâmetro à altura do peito, medido a 1,30 m do solo.</dd>
+        </dl>
+      </div>
     </section>
 
-    <!-- Próximo passo: conduz o visitante pelo site -->
-    <section>
-      <p class="acoes"><a class="botao" href="manejo.html">Próximo: Manejo Florestal</a></p>
+    <section class="secao">
+      <div class="container">
+        <p class="acoes">
+          <a class="botao" href="manejo.html">Próximo: manejo florestal</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <!-- RODAPÉ: identificação do projeto, contato e créditos -->
   <footer class="rodape">
-    <p><strong>Guardiões da Floresta</strong> – Projeto de Introdução ao Desenvolvimento Web (UNEMAT, 2026.2).</p>
-    <!-- PREENCHER: nomes de todos os integrantes do grupo -->
-    <p>Discente: Elielson Junior.</p>
-    <p>Dúvidas e sugestões: <a href="contato.html">página de contato</a>.</p>
+    <div class="container rodape-grade">
+      <div>
+        <p class="rodape-marca">Guardiões da Floresta</p>
+        <p class="rodape-texto">
+          Projeto da disciplina Introdução ao Desenvolvimento Web
+          (FACET-SNP-319), UNEMAT, 2026.2.
+        </p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Equipe</h2>
+        <p class="rodape-texto">Elielson de Almeida Freitas Junior</p>
+        <p class="rodape-texto">Discente responsável pelo projeto</p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Navegação</h2>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="manejo.html">Manejo florestal</a></li>
+          <li><a href="midia.html">Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape-creditos container">
+      © 2026 Guardiões da Floresta · Imagens: acervo do projeto e Wikimedia Commons
+      (créditos no README).
+    </p>
   </footer>
+
+  <a class="voltar-topo" id="voltar-topo" href="#conteudo" aria-label="Voltar ao início da página">
+    <span aria-hidden="true">↑</span>
+  </a>
 </body>
 </html>

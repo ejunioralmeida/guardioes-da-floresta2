@@ -1,168 +1,485 @@
 /* =====================================================================
-   GUARDIÕES DA FLORESTA - JavaScript externo (Nota 3)
-   Cada função segue os quatro critérios:
-   EVENTO -> LÓGICA -> ATUALIZAÇÃO DO DOM -> FUNCIONAMENTO (trata erros)
-   O arquivo é usado em todas as páginas; cada função só é executada
-   se os elementos dela existirem na página aberta.
+   GUARDIÕES DA FLORESTA · JavaScript externo (Nota 3)
+   ---------------------------------------------------------------------
+   Funcionalidades implementadas:
+
+   1. Menu responsivo .............. evento: clique no botão
+   2. Vídeo de fundo ............... evento: carregamento do arquivo
+   3. Filtro de espécies ........... evento: digitação e clique nos chips
+   4. Calculadora de área basal .... evento: envio do formulário
+   5. Validação do formulário ...... evento: envio e digitação
+   6. Botão de retorno ao topo ..... evento: rolagem da página
+
+   Todas seguem o mesmo caminho: EVENTO -> LÓGICA -> ATUALIZAÇÃO DO DOM.
+   Cada função verifica se os elementos existem, para que o mesmo arquivo
+   possa ser usado em todas as páginas do site.
    ===================================================================== */
+"use strict";
 
 /* ---------------------------------------------------------------------
-   1. VÍDEO DE FUNDO (index.html)
-   O endereço do vídeo está em js/config.js.
+   0. Funções auxiliares
+   --------------------------------------------------------------------- */
+
+// Remove acentos e converte para minúsculas: "Açaí" passa a "acai"
+function normalizar(texto) {
+  return String(texto)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .toLowerCase();
+}
+
+// Converte texto em número aceitando vírgula ou ponto decimal
+function paraNumero(texto) {
+  const limpo = String(texto).trim().replace(/\s/g, "").replace(",", ".");
+  return limpo === "" ? NaN : Number(limpo);
+}
+
+// Formata número no padrão brasileiro com o número de casas pedido
+function formatar(valor, casas) {
+  return valor.toLocaleString("pt-BR", {
+    minimumFractionDigits: casas,
+    maximumFractionDigits: casas
+  });
+}
+
+/* ---------------------------------------------------------------------
+   1. MENU RESPONSIVO
+   O botão abre e fecha o menu no celular e informa o estado em
+   aria-expanded (acessível para leitores de tela).
+   --------------------------------------------------------------------- */
+function iniciarMenu() {
+  const botao = document.querySelector(".menu-botao");
+  const menu = document.getElementById("menu-principal");
+  if (!botao || !menu) {
+    return;
+  }
+
+  // A classe libera o botão e o menu recolhido apenas quando o JS funciona
+  document.body.classList.add("menu-pronto");
+
+  function fecharMenu() {
+    menu.classList.remove("aberto");
+    botao.setAttribute("aria-expanded", "false");
+  }
+
+  botao.addEventListener("click", function () {
+    const aberto = botao.getAttribute("aria-expanded") === "true";
+    if (aberto) {
+      fecharMenu();
+    } else {
+      menu.classList.add("aberto");
+      botao.setAttribute("aria-expanded", "true");
+    }
+  });
+
+  // Fecha ao escolher um link
+  menu.addEventListener("click", function (evento) {
+    if (evento.target.closest("a")) {
+      fecharMenu();
+    }
+  });
+
+  // Fecha com a tecla Escape
+  document.addEventListener("keydown", function (evento) {
+    if (evento.key === "Escape") {
+      fecharMenu();
+    }
+  });
+
+  // Fecha se a janela voltar ao tamanho de computador
+  window.addEventListener("resize", function () {
+    if (window.innerWidth > 900) {
+      fecharMenu();
+    }
+  });
+}
+
+/* ---------------------------------------------------------------------
+   2. VÍDEO DE FUNDO DA TELA INICIAL
+   O vídeo só aparece quando começa a tocar. Se o arquivo não carregar,
+   a ilustração de fundo continua visível.
    --------------------------------------------------------------------- */
 function iniciarVideo() {
   const video = document.getElementById("video-fundo");
-  if (!video || typeof VIDEO_DE_FUNDO === "undefined" || VIDEO_DE_FUNDO.trim() === "") {
-    return; // sem vídeo configurado: fica a ilustração
+  if (!video) {
+    return;
   }
 
-  // Quando o vídeo carrega, ele aparece
-  video.addEventListener("loadeddata", function () {
-    video.hidden = false;
-  });
+  const semMovimento = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (semMovimento) {
+    video.remove();
+    return;
+  }
 
-  // Se o arquivo não estiver disponível, mantém a ilustração sem deixar erros visíveis
+  video.addEventListener("playing", function () {
+    video.classList.add("pronto");
+  }, { once: true });
+
   video.addEventListener("error", function () {
-    video.hidden = true;
-  });
+    video.remove();
+  }, { once: true });
 
-  video.src = VIDEO_DE_FUNDO.trim();
-  video.load();
+  const tentativa = video.play();
+  if (tentativa && typeof tentativa.catch === "function") {
+    tentativa.catch(function () {
+      video.remove();
+    });
+  }
 }
 
 /* ---------------------------------------------------------------------
-   2. FILTRO DE ESPÉCIES (especies.html)
+   3. FILTRO DE ESPÉCIES (especies.html)
+   Combina a busca por texto com a categoria escolhida nos botões.
    --------------------------------------------------------------------- */
-
-// Remove acentos e maiúsculas, para "acai" encontrar "Açaí"
-function normalizar(texto) {
-  return texto.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().trim();
-}
-
 function iniciarFiltro() {
+  const lista = document.getElementById("lista-especies");
   const campo = document.getElementById("filtro");
-  if (!campo) return;
+  if (!lista || !campo) {
+    return;
+  }
 
-  const linhas = document.querySelectorAll("#tabela-especies tbody tr");
-  const aviso = document.getElementById("filtro-resultado");
+  const cartoes = Array.prototype.slice.call(lista.querySelectorAll(".especie"));
+  const botoes = Array.prototype.slice.call(document.querySelectorAll(".chip"));
+  const status = document.getElementById("filtro-status");
+  const vazio = document.getElementById("filtro-vazio");
+  const limpar = document.getElementById("limpar-filtros");
 
-  function filtrar() {
-    const busca = normalizar(campo.value);
-    let encontradas = 0;
+  let categoriaAtual = "todas";
 
-    // Repetição: confere cada linha da tabela
-    linhas.forEach(function (linha) {
-      const combina = normalizar(linha.textContent).includes(busca);
-      linha.hidden = !combina; // atualiza o DOM
-      if (combina) encontradas++;
+  // Guarda o texto de cada cartão já normalizado (economiza processamento)
+  cartoes.forEach(function (cartao) {
+    cartao.dataset.texto = normalizar(cartao.textContent);
+  });
+
+  function atualizar() {
+    const busca = normalizar(campo.value.trim());
+    let visiveis = 0;
+
+    cartoes.forEach(function (cartao) {
+      const combinaTexto = busca === "" || cartao.dataset.texto.indexOf(busca) !== -1;
+      const combinaCategoria =
+        categoriaAtual === "todas" || cartao.dataset.categoria === categoriaAtual;
+      const mostrar = combinaTexto && combinaCategoria;
+
+      cartao.hidden = !mostrar;
+      if (mostrar) {
+        visiveis = visiveis + 1;
+      }
     });
 
-    // Condição: mensagem de acordo com o resultado
-    if (busca === "") {
-      aviso.textContent = "Mostrando todas as " + linhas.length + " espécies.";
-    } else if (encontradas === 0) {
-      aviso.textContent = "Nenhuma espécie encontrada. Tente outra palavra.";
-    } else {
-      aviso.textContent = encontradas + (encontradas === 1 ? " espécie encontrada." : " espécies encontradas.");
+    // Mensagem de retorno para o visitante
+    if (status) {
+      if (visiveis === 0) {
+        status.textContent = "Nenhuma espécie corresponde à busca.";
+      } else if (busca === "" && categoriaAtual === "todas") {
+        status.textContent = "Mostrando as " + cartoes.length + " espécies.";
+      } else {
+        status.textContent =
+          "Mostrando " + visiveis + " de " + cartoes.length + " espécies.";
+      }
+    }
+
+    if (vazio) {
+      vazio.hidden = visiveis !== 0;
+    }
+
+    if (limpar) {
+      limpar.hidden = busca === "" && categoriaAtual === "todas";
     }
   }
 
-  campo.addEventListener("input", filtrar); // evento de digitação
-  filtrar();
+  // Evento de digitação
+  campo.addEventListener("input", atualizar);
+
+  // Evento de clique nos botões de categoria
+  botoes.forEach(function (botao) {
+    botao.addEventListener("click", function () {
+      categoriaAtual = botao.dataset.categoria;
+      botoes.forEach(function (outro) {
+        outro.setAttribute("aria-pressed", String(outro === botao));
+      });
+      atualizar();
+    });
+  });
+
+  if (limpar) {
+    limpar.addEventListener("click", function () {
+      campo.value = "";
+      categoriaAtual = "todas";
+      botoes.forEach(function (botao) {
+        botao.setAttribute("aria-pressed", String(botao.dataset.categoria === "todas"));
+      });
+      atualizar();
+      campo.focus();
+    });
+  }
+
+  atualizar();
 }
 
 /* ---------------------------------------------------------------------
-   3. CALCULADORA DE ÁREA BASAL (manejo.html)
-   g = (PI x DAP²) / 40000, com DAP em cm e g em m²
+   4. CALCULADORA DE ÁREA BASAL (manejo.html)
+   g = (π × DAP²) / 40 000, com DAP em cm e g em m².
    --------------------------------------------------------------------- */
 function iniciarCalculadora() {
-  const formulario = document.getElementById("calculadora");
-  if (!formulario) return;
+  const formulario = document.getElementById("form-calculadora");
+  if (!formulario) {
+    return;
+  }
 
-  const campo = document.getElementById("dap");
-  const saida = document.getElementById("resultado-calculo");
+  const campoDap = document.getElementById("dap");
+  const campoQtd = document.getElementById("arvores");
+  const erroDap = document.getElementById("erro-dap");
+  const erroQtd = document.getElementById("erro-arvores");
+  const painel = document.getElementById("resultado-calculo");
+  const saidaG = document.getElementById("calc-g");
+  const saidaTotal = document.getElementById("calc-total");
+  const saidaParecer = document.getElementById("calc-parecer");
 
-  formulario.addEventListener("submit", function (evento) {
-    evento.preventDefault(); // não recarrega a página
-
-    // Aceita vírgula ou ponto como separador decimal
-    const texto = campo.value.trim().replace(",", ".");
-    const dap = Number(texto);
-
-    // Tratamento de entrada vazia ou inválida
-    if (texto === "" || Number.isNaN(dap) || dap <= 0 || dap > 500) {
-      campo.setAttribute("aria-invalid", "true");
-      saida.textContent = "Digite um DAP válido, maior que 0 e de no máximo 500 cm.";
-      return;
+  function marcarErro(campo, aviso, mensagem) {
+    campo.setAttribute("aria-invalid", "true");
+    if (aviso) {
+      aviso.textContent = mensagem;
     }
+  }
+
+  function limparErro(campo, aviso) {
     campo.removeAttribute("aria-invalid");
-
-    const areaBasal = (Math.PI * dap * dap) / 40000;
-    let mensagem = "Área basal: " + areaBasal.toLocaleString("pt-BR", { maximumFractionDigits: 4 }) + " m². ";
-
-    // Condição: compara com o diâmetro mínimo de corte padrão (50 cm)
-    if (dap >= 50) {
-      mensagem += "Atinge o diâmetro mínimo padrão de 50 cm, mas isso sozinho não autoriza o corte.";
-    } else {
-      mensagem += "Está abaixo do diâmetro mínimo padrão de 50 cm.";
+    if (aviso) {
+      aviso.textContent = "";
     }
-    saida.textContent = mensagem;
-  });
-}
-
-/* ---------------------------------------------------------------------
-   4. VALIDAÇÃO DO FORMULÁRIO (contato.html)
-   --------------------------------------------------------------------- */
-function iniciarContato() {
-  const formulario = document.getElementById("form-contato");
-  if (!formulario) return;
-
-  const retorno = document.getElementById("retorno");
-
-  // Cada campo tem uma regra (retorna true se válido) e uma mensagem
-  const regras = {
-    nome: { teste: function (c) { return c.value.trim().length >= 3; }, erro: "Informe seu nome (mínimo de 3 letras)." },
-    email: { teste: function (c) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.value.trim()); }, erro: "Informe um e-mail válido, como nome@exemplo.com." },
-    assunto: { teste: function (c) { return c.value !== ""; }, erro: "Escolha um assunto." },
-    mensagem: { teste: function (c) { return c.value.trim().length >= 10; }, erro: "Escreva pelo menos 10 caracteres." },
-    termos: { teste: function (c) { return c.checked; }, erro: "Marque a concordância para continuar." }
-  };
+  }
 
   formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
-    let primeiroErro = null;
 
-    // Repetição: valida um campo por vez
-    for (const id in regras) {
-      const campo = document.getElementById(id);
-      const valido = regras[id].teste(campo);
-      document.getElementById("erro-" + id).textContent = valido ? "" : regras[id].erro;
-      campo.setAttribute("aria-invalid", String(!valido));
-      if (!valido && !primeiroErro) primeiroErro = campo;
-    }
+    const dap = paraNumero(campoDap.value);
+    const quantidade = campoQtd.value.trim() === "" ? 1 : paraNumero(campoQtd.value);
+    let valido = true;
 
-    if (primeiroErro) {
-      retorno.textContent = "Corrija os campos indicados.";
-      primeiroErro.focus();
+    // Validação do DAP: precisa ser número entre 1 e 500 cm
+    if (Number.isNaN(dap) || dap <= 0 || dap > 500) {
+      marcarErro(campoDap, erroDap, "Digite um DAP válido, maior que 0 e de no máximo 500 cm.");
+      valido = false;
     } else {
-      const nome = document.getElementById("nome").value.trim();
-      retorno.textContent = "Obrigado, " + nome + "! Dados conferidos. Por ser uma demonstração, nada foi enviado.";
-      formulario.reset();
+      limparErro(campoDap, erroDap);
     }
+
+    // Validação da quantidade: número inteiro entre 1 e 100 000
+    if (
+      Number.isNaN(quantidade) ||
+      quantidade < 1 ||
+      quantidade > 100000 ||
+      quantidade !== Math.floor(quantidade)
+    ) {
+      marcarErro(campoQtd, erroQtd, "Informe um número inteiro de árvores entre 1 e 100 000.");
+      valido = false;
+    } else {
+      limparErro(campoQtd, erroQtd);
+    }
+
+    if (!valido) {
+      painel.hidden = true;
+      return;
+    }
+
+    // Cálculo da área basal de uma árvore e do total
+    const areaBasal = (Math.PI * dap * dap) / 40000;
+    const total = areaBasal * quantidade;
+
+    saidaG.textContent = formatar(areaBasal, 4); // o "m²" já está no HTML
+    saidaTotal.textContent =
+      "Com " + quantidade + (quantidade === 1 ? " árvore" : " árvores") +
+      ", a área basal total é de " + formatar(total, 3) + " m².";
+
+    // Condição: compara com o diâmetro mínimo padrão de corte
+    if (dap >= 50) {
+      saidaParecer.textContent =
+        "O DAP atinge o diâmetro mínimo padrão de 50 cm. O corte ainda depende das " +
+        "outras regras do plano de manejo, como manter 10% das árvores de cada espécie.";
+    } else {
+      saidaParecer.textContent =
+        "O DAP está abaixo do diâmetro mínimo padrão de 50 cm: a árvore não pode " +
+        "ser cortada apenas por esse critério.";
+    }
+
+    painel.hidden = false;
   });
 
-  // O botão Limpar também apaga as mensagens de erro
+  // O botão Limpar apaga erros e resultado
   formulario.addEventListener("reset", function () {
-    formulario.querySelectorAll(".erro").forEach(function (e) { e.textContent = ""; });
-    formulario.querySelectorAll("[aria-invalid]").forEach(function (c) { c.removeAttribute("aria-invalid"); });
+    limparErro(campoDap, erroDap);
+    limparErro(campoQtd, erroQtd);
+    painel.hidden = true;
   });
 
-  // Ao começar um novo preenchimento, a mensagem anterior some
-  formulario.addEventListener("input", function () { retorno.textContent = ""; });
+  // Ao digitar novamente, o erro do campo desaparece
+  campoDap.addEventListener("input", function () {
+    limparErro(campoDap, erroDap);
+  });
+
+  campoQtd.addEventListener("input", function () {
+    limparErro(campoQtd, erroQtd);
+  });
 }
 
-/* Inicialização (o script é carregado com "defer", após o HTML) */
-iniciarVideo();
-iniciarFiltro();
-iniciarCalculadora();
-iniciarContato();
+/* ---------------------------------------------------------------------
+   5. VALIDAÇÃO DO FORMULÁRIO DE CONTATO (contato.html)
+   --------------------------------------------------------------------- */
+function iniciarContato() {
+  const formulario = document.getElementById("form-contato");
+  if (!formulario) {
+    return;
+  }
+
+  const retorno = document.getElementById("retorno");
+  const campoMensagem = document.getElementById("mensagem");
+  const contador = document.getElementById("contador-mensagem");
+
+  // Cada campo tem uma regra e uma mensagem própria
+  const regras = [
+    {
+      id: "nome",
+      erro: "Informe seu nome (mínimo de 3 letras).",
+      teste: function (campo) { return campo.value.trim().length >= 3; }
+    },
+    {
+      id: "email",
+      erro: "Informe um e-mail válido, como nome@exemplo.com.",
+      teste: function (campo) { return /^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(campo.value.trim()); }
+    },
+    {
+      id: "assunto",
+      erro: "Escolha um assunto.",
+      teste: function (campo) { return campo.value !== ""; }
+    },
+    {
+      id: "mensagem",
+      erro: "Escreva pelo menos 10 caracteres.",
+      teste: function (campo) { return campo.value.trim().length >= 10; }
+    },
+    {
+      id: "termos",
+      erro: "Marque a concordância para continuar.",
+      teste: function (campo) { return campo.checked; }
+    }
+  ];
+
+  function validar(regra) {
+    const campo = document.getElementById(regra.id);
+    const aviso = document.getElementById("erro-" + regra.id);
+    const valido = regra.teste(campo);
+
+    campo.setAttribute("aria-invalid", String(!valido));
+    if (aviso) {
+      aviso.textContent = valido ? "" : regra.erro;
+    }
+    return valido;
+  }
+
+  function atualizarContador() {
+    if (contador && campoMensagem) {
+      contador.textContent = campoMensagem.value.length + " de 500 caracteres";
+    }
+  }
+
+  formulario.addEventListener("submit", function (evento) {
+    evento.preventDefault();
+    let primeiroInvalido = null;
+
+    // Repetição: confere um campo por vez
+    regras.forEach(function (regra) {
+      const valido = validar(regra);
+      if (!valido && !primeiroInvalido) {
+        primeiroInvalido = document.getElementById(regra.id);
+      }
+    });
+
+    if (primeiroInvalido) {
+      retorno.textContent = "Corrija os campos indicados antes de enviar.";
+      retorno.classList.add("alerta");
+      retorno.classList.remove("sucesso");
+      primeiroInvalido.focus();
+      return;
+    }
+
+    const nome = document.getElementById("nome").value.trim();
+    // O reset apaga campos e mensagens; por isso ele vem antes do aviso final
+    formulario.reset();
+    atualizarContador();
+
+    retorno.textContent =
+      "Obrigado, " + nome + "! Os dados foram conferidos. Como este é um projeto " +
+      "acadêmico, nada foi enviado.";
+    retorno.classList.add("sucesso");
+    retorno.classList.remove("alerta");
+  });
+
+  // Ao digitar, a mensagem antiga some e o erro do campo é limpo
+  formulario.addEventListener("input", function (evento) {
+    const campo = evento.target;
+    if (campo.id) {
+      const aviso = document.getElementById("erro-" + campo.id);
+      if (aviso) {
+        aviso.textContent = "";
+      }
+      campo.removeAttribute("aria-invalid");
+    }
+    retorno.textContent = "";
+    retorno.classList.remove("alerta", "sucesso");
+    atualizarContador();
+  });
+
+  // O botão Limpar também apaga mensagens e erros
+  formulario.addEventListener("reset", function () {
+    formulario.querySelectorAll(".erro").forEach(function (aviso) {
+      aviso.textContent = "";
+    });
+    formulario.querySelectorAll("[aria-invalid]").forEach(function (campo) {
+      campo.removeAttribute("aria-invalid");
+    });
+    retorno.textContent = "";
+    retorno.classList.remove("alerta", "sucesso");
+    atualizarContador();
+  });
+
+  atualizarContador();
+}
+
+/* ---------------------------------------------------------------------
+   6. BOTÃO DE RETORNO AO TOPO
+   Aparece depois que o visitante rola a página.
+   --------------------------------------------------------------------- */
+function iniciarVoltarTopo() {
+  const botao = document.getElementById("voltar-topo");
+  if (!botao) {
+    return;
+  }
+
+  function verificarRolagem() {
+    botao.classList.toggle("visivel", window.scrollY > 480);
+  }
+
+  window.addEventListener("scroll", verificarRolagem, { passive: true });
+  verificarRolagem();
+}
+
+/* ---------------------------------------------------------------------
+   INICIALIZAÇÃO
+   O arquivo é carregado com "defer", mas a verificação garante que tudo
+   funcione mesmo se o script for movido de lugar.
+   --------------------------------------------------------------------- */
+function iniciarTudo() {
+  iniciarMenu();
+  iniciarVideo();
+  iniciarFiltro();
+  iniciarCalculadora();
+  iniciarContato();
+  iniciarVoltarTopo();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", iniciarTudo);
+} else {
+  iniciarTudo();
+}

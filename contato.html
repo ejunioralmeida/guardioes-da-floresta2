@@ -1,94 +1,175 @@
 <!DOCTYPE html>
-<!--
-  PÁGINA DE CONTATO
-  Formulário com rótulos e validação em JavaScript (js/main.js).
--->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Fale com o grupo do projeto Guardiões da Floresta.">
-  <title>Contato – Guardiões da Floresta</title>
-  <!-- CSS externo compartilhado por todas as páginas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fale com a equipe do projeto Guardiões da Floresta: dúvidas, sugestões e correções sobre o conteúdo.">
+  <meta name="author" content="Elielson de Almeida Freitas Junior">
+  <meta name="theme-color" content="#08251a">
+  <title>Contato · Guardiões da Floresta</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- JavaScript externo; "defer" executa depois que o HTML é lido -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Link de acessibilidade para ir direto ao conteúdo -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: marca e menu (fixo no topo, organizado com Flexbox) -->
   <header class="topo">
-    <a class="marca" href="index.html">Guardiões da Floresta</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="especies.html">Espécies</a></li>
-        <li><a href="manejo.html">Manejo Florestal</a></li>
-        <li><a href="midia.html">Mídia</a></li>
-        <li><a href="contato.html" aria-current="page">Contato</a></li>
-      </ul>
-    </nav>
+    <div class="topo-interior">
+      <a class="marca" href="index.html">
+        <svg class="marca-icone" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M50 12C28 12 16 22 16 38c0 5 1 8 3 11 2-11 9-19 21-24-9 7-14 15-15 27 20 3 28-10 28-25 0-6-1-11-3-15z"/>
+        </svg>
+        <span class="marca-texto">Guardiões da Floresta</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao-icone" aria-hidden="true"></span>
+        <span class="menu-botao-texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html">Espécies</a></li>
+          <li><a href="manejo.html">Manejo</a></li>
+          <li><a href="midia.html">Mídia</a></li>
+          <li><a href="contato.html" aria-current="page">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <main id="conteudo">
-    <!-- Título e resumo: o visitante entende a página em uma frase -->
     <div class="cabecalho-pagina">
-      <h1>Contato</h1>
-      <p>Envie uma dúvida ou sugestão. Todos os campos são obrigatórios.</p>
+      <div class="container">
+        <p class="etiqueta">Contato</p>
+        <h1>Fale com a equipe</h1>
+        <p class="cabecalho-lead">
+          Envie uma dúvida, uma sugestão ou uma correção sobre o conteúdo do site.
+          Todos os campos marcados são obrigatórios.
+        </p>
+      </div>
     </div>
 
-    <!-- ÁREA DE INTERAÇÃO (JavaScript): validação com mensagens na página -->
-    <section>
-      <h2>Formulário</h2>
-      <form id="form-contato" class="card estreito" method="post" novalidate>
-        <div class="campo">
-          <label for="nome">Nome completo</label>
-          <input type="text" id="nome" name="nome" autocomplete="name" maxlength="80" required>
-          <span class="erro" id="erro-nome"></span>
+    <!-- ==========================================================
+         ÁREA DE INTERAÇÃO 3 (JavaScript): validação do formulário
+         ========================================================== -->
+    <section class="secao" aria-labelledby="form-titulo">
+      <div class="container contato">
+        <div>
+          <h2 id="form-titulo" class="visualmente-oculto">Formulário de contato</h2>
+
+          <form class="card formulario" id="form-contato" method="post" novalidate>
+            <div class="campo">
+              <label for="nome">Nome completo <span class="obrigatorio">*</span></label>
+              <input type="text" id="nome" name="nome" autocomplete="name" maxlength="80"
+                     aria-describedby="erro-nome" required>
+              <span class="erro" id="erro-nome"></span>
+            </div>
+
+            <div class="campo">
+              <label for="email">E-mail <span class="obrigatorio">*</span></label>
+              <input type="email" id="email" name="email" autocomplete="email" maxlength="120"
+                     placeholder="nome@exemplo.com" aria-describedby="erro-email" required>
+              <span class="erro" id="erro-email"></span>
+            </div>
+
+            <div class="campo">
+              <label for="assunto">Assunto <span class="obrigatorio">*</span></label>
+              <select id="assunto" name="assunto" aria-describedby="erro-assunto" required>
+                <option value="">Selecione uma opção</option>
+                <option value="duvida">Dúvida sobre o conteúdo</option>
+                <option value="sugestao">Sugestão de melhoria</option>
+                <option value="correcao">Correção de informação</option>
+                <option value="outro">Outro assunto</option>
+              </select>
+              <span class="erro" id="erro-assunto"></span>
+            </div>
+
+            <div class="campo">
+              <label for="mensagem">Mensagem <span class="obrigatorio">*</span></label>
+              <textarea id="mensagem" name="mensagem" rows="5" maxlength="500"
+                        aria-describedby="contador-mensagem erro-mensagem" required></textarea>
+              <p class="contador" id="contador-mensagem">0 de 500 caracteres</p>
+              <span class="erro" id="erro-mensagem"></span>
+            </div>
+
+            <div class="campo campo-termos">
+              <label for="termos">
+                <input type="checkbox" id="termos" name="termos" aria-describedby="erro-termos" required>
+                Concordo com o uso dos dados apenas para retorno do contato.
+              </label>
+              <span class="erro" id="erro-termos"></span>
+            </div>
+
+            <p class="ajuda">
+              Formulário demonstrativo de um trabalho acadêmico: nenhum dado é
+              enviado ou armazenado.
+            </p>
+
+            <div class="acoes">
+              <button class="botao" type="submit">Enviar mensagem</button>
+              <button class="botao botao-secundario" type="reset">Limpar</button>
+            </div>
+
+            <p class="resultado" id="retorno" role="status" aria-live="polite"></p>
+          </form>
         </div>
-        <div class="campo">
-          <label for="email">E-mail</label>
-          <input type="email" id="email" name="email" autocomplete="email" required>
-          <span class="erro" id="erro-email"></span>
-        </div>
-        <div class="campo">
-          <label for="assunto">Assunto</label>
-          <select id="assunto" name="assunto" required>
-            <option value="">Selecione...</option>
-            <option>Dúvida</option>
-            <option>Sugestão</option>
-            <option>Outro</option>
-          </select>
-          <span class="erro" id="erro-assunto"></span>
-        </div>
-        <div class="campo">
-          <label for="mensagem">Mensagem</label>
-          <textarea id="mensagem" name="mensagem" rows="5" maxlength="500" required></textarea>
-          <span class="erro" id="erro-mensagem"></span>
-        </div>
-        <div class="campo">
-          <label><input type="checkbox" id="termos" name="termos" required>Concordo com o uso dos dados para retorno do contato</label>
-          <span class="erro" id="erro-termos"></span>
-        </div>
-        <p>Formulário demonstrativo de um trabalho acadêmico: nenhum dado é enviado.</p>
-        <div class="acoes">
-          <button class="botao" type="submit">Enviar</button>
-          <button class="botao secundario" type="reset">Limpar</button>
-        </div>
-        <p class="resultado" id="retorno" role="status"></p>
-      </form>
+
+        <aside class="card informacoes" aria-labelledby="info-titulo">
+          <h2 id="info-titulo">Informações do projeto</h2>
+          <dl class="info-lista">
+            <dt>Projeto</dt>
+            <dd>Guardiões da Floresta</dd>
+            <dt>Discente</dt>
+            <dd>Elielson de Almeida Freitas Junior</dd>
+            <dt>Disciplina</dt>
+            <dd>Introdução ao Desenvolvimento Web (FACET-SNP-319)</dd>
+            <dt>Instituição</dt>
+            <dd>UNEMAT · 2026.2 · Turma T01</dd>
+          </dl>
+          <p class="ajuda">
+            O código-fonte está disponível no GitHub, com o arquivo README
+            explicando como abrir o site.
+          </p>
+        </aside>
+      </div>
     </section>
   </main>
 
-  <!-- RODAPÉ: identificação do projeto, contato e créditos -->
   <footer class="rodape">
-    <p><strong>Guardiões da Floresta</strong> – Projeto de Introdução ao Desenvolvimento Web (UNEMAT, 2026.2).</p>
-    <!-- PREENCHER: nomes de todos os integrantes do grupo -->
-    <p>Discente: Elielson Junior.</p>
-    <p>Dúvidas e sugestões: <a href="contato.html">página de contato</a>.</p>
+    <div class="container rodape-grade">
+      <div>
+        <p class="rodape-marca">Guardiões da Floresta</p>
+        <p class="rodape-texto">
+          Projeto da disciplina Introdução ao Desenvolvimento Web
+          (FACET-SNP-319), UNEMAT, 2026.2.
+        </p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Equipe</h2>
+        <p class="rodape-texto">Elielson de Almeida Freitas Junior</p>
+        <p class="rodape-texto">Discente responsável pelo projeto</p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Navegação</h2>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html">Espécies</a></li>
+          <li><a href="manejo.html">Manejo florestal</a></li>
+          <li><a href="midia.html">Mídia</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape-creditos container">
+      © 2026 Guardiões da Floresta · Imagens: acervo do projeto e Wikimedia Commons
+      (créditos no README).
+    </p>
   </footer>
+
+  <a class="voltar-topo" id="voltar-topo" href="#conteudo" aria-label="Voltar ao início da página">
+    <span aria-hidden="true">↑</span>
+  </a>
 </body>
 </html>

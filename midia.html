@@ -1,81 +1,266 @@
 <!DOCTYPE html>
-<!--
-  PÁGINA DE MÍDIA
-  Galeria de imagens e áudio com descrição em texto.
--->
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Ilustrações e som da floresta.">
-  <title>Mídia – Guardiões da Floresta</title>
-  <!-- CSS externo compartilhado por todas as páginas -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Galeria de imagens das espécies amazônicas, vídeo aéreo da floresta e som ambiente da mata.">
+  <meta name="author" content="Elielson de Almeida Freitas Junior">
+  <meta name="theme-color" content="#08251a">
+  <title>Mídia · Guardiões da Floresta</title>
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/style.css">
-  <!-- JavaScript externo; "defer" executa depois que o HTML é lido -->
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <!-- Link de acessibilidade para ir direto ao conteúdo -->
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-  <!-- CABEÇALHO: marca e menu (fixo no topo, organizado com Flexbox) -->
   <header class="topo">
-    <a class="marca" href="index.html">Guardiões da Floresta</a>
-    <nav aria-label="Menu principal">
-      <ul>
-        <li><a href="index.html">Início</a></li>
-        <li><a href="especies.html">Espécies</a></li>
-        <li><a href="manejo.html">Manejo Florestal</a></li>
-        <li><a href="midia.html" aria-current="page">Mídia</a></li>
-        <li><a href="contato.html">Contato</a></li>
-      </ul>
-    </nav>
+    <div class="topo-interior">
+      <a class="marca" href="index.html">
+        <svg class="marca-icone" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+          <path d="M50 12C28 12 16 22 16 38c0 5 1 8 3 11 2-11 9-19 21-24-9 7-14 15-15 27 20 3 28-10 28-25 0-6-1-11-3-15z"/>
+        </svg>
+        <span class="marca-texto">Guardiões da Floresta</span>
+      </a>
+
+      <button class="menu-botao" type="button" aria-expanded="false" aria-controls="menu-principal">
+        <span class="menu-botao-icone" aria-hidden="true"></span>
+        <span class="menu-botao-texto">Menu</span>
+      </button>
+
+      <nav class="menu" id="menu-principal" aria-label="Menu principal">
+        <ul>
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html">Espécies</a></li>
+          <li><a href="manejo.html">Manejo</a></li>
+          <li><a href="midia.html" aria-current="page">Mídia</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
-  <!-- CONTEÚDO PRINCIPAL -->
   <main id="conteudo">
-    <!-- Título e resumo: o visitante entende a página em uma frase -->
     <div class="cabecalho-pagina">
-      <h1>Mídia</h1>
-      <p>Observe e escute a floresta.</p>
+      <div class="container">
+        <p class="etiqueta">Mídia</p>
+        <h1>Veja e escute a floresta</h1>
+        <p class="cabecalho-lead">
+          Fotografias das espécies apresentadas no site, um vídeo aéreo da
+          floresta e uma gravação de som ambiente.
+        </p>
+        <nav class="indice" aria-label="Nesta página">
+          <a href="#galeria">Galeria</a>
+          <a href="#video">Vídeo</a>
+          <a href="#som">Som</a>
+          <a href="#creditos">Créditos</a>
+        </nav>
+      </div>
     </div>
 
-    <!-- Galeria em Grid; cada imagem tem texto alternativo e legenda -->
-    <section>
-      <h2>Galeria</h2>
-      <div class="grade duas-colunas">
-        <figure class="card">
-          <img src="img/copa.tronco.jpeg" alt="Ilustração de uma árvore com tronco marrom, copa verde e raízes no solo" width="600" height="375">
-          <figcaption>Note a copa, o tronco e as raízes.</figcaption>
-        </figure>
-        <figure class="card">
-          <img src="media/acai.jpeg" alt="Ilustração de uma floresta ao amanhecer, com várias árvores e um rio" width="600" height="375">
-          <figcaption>O açaizeiro é uma palmeira tropical nativa da região amazônica, famosa pelo fruto do açaí e pela extração de palmito</figcaption>
+    <!-- Galeria em CSS Grid: cada imagem tem texto alternativo e legenda -->
+    <section class="secao" id="galeria" aria-labelledby="galeria-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Galeria</p>
+          <h2 id="galeria-titulo">Imagens das espécies</h2>
+          <p class="secao-lead">Seis registros que ajudam a reconhecer cada árvore no campo.</p>
+        </div>
+
+        <div class="grade grade-galeria">
+          <figure class="card figura">
+            <img src="img/castanheira.jpg"
+                 alt="Castanheira-real vista de baixo: tronco reto e grosso, de casca rugosa, com a copa alta contra o céu azul"
+                 width="1000" height="750">
+            <figcaption>
+              <strong>Castanheira.</strong> O tronco reto e a copa que desponta
+              acima das outras árvores são marcas da espécie.
+            </figcaption>
+          </figure>
+
+          <figure class="card figura">
+            <img src="img/acaizal.jpg"
+                 alt="Açaizeiros com cachos de frutos escuros às margens de um rio, cercados por floresta"
+                 width="1100" height="825">
+            <figcaption>
+              <strong>Açaizal.</strong> A palmeira cresce em touceiras e prefere
+              áreas úmidas, como as margens de rios.
+            </figcaption>
+          </figure>
+
+          <figure class="card figura">
+            <img src="img/seringueira.jpg"
+                 alt="Tronco de seringueira com o corte de extração e uma tigela recolhendo o látex branco"
+                 width="1000" height="666">
+            <figcaption>
+              <strong>Seringueira.</strong> O látex escorre pelo corte em espiral
+              e é recolhido em uma tigela presa ao tronco.
+            </figcaption>
+          </figure>
+
+          <figure class="card figura">
+            <img src="img/ipe-amarelo.jpg"
+                 alt="Galhos do ipê-amarelo cobertos de flores amarelas, contra o céu"
+                 width="1000" height="750">
+            <figcaption>
+              <strong>Ipê-amarelo.</strong> A floração ocorre quando a árvore está
+              quase sem folhas, o que destaca as flores.
+            </figcaption>
+          </figure>
+
+          <figure class="card figura">
+            <img src="img/mogno.jpg"
+                 alt="Mogno adulto em floresta tropical, com tronco grosso e copa alta"
+                 width="1000" height="750">
+            <figcaption>
+              <strong>Mogno.</strong> A madeira é valiosa, por isso o comércio
+              internacional exige autorização.
+            </figcaption>
+          </figure>
+
+          <figure class="card figura">
+            <img src="img/arvore.svg"
+                 alt="Ilustração de uma árvore com copa verde arredondada, tronco marrom e raízes no solo"
+                 width="600" height="375">
+            <figcaption>
+              <strong>Ilustração do projeto.</strong> Desenho usado como base para
+              explicar as partes da árvore.
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vídeo aéreo -->
+    <section class="secao secao-alt" id="video" aria-labelledby="video-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Vídeo</p>
+          <h2 id="video-titulo">Vista aérea da floresta</h2>
+          <p class="secao-lead">
+            Rio, névoa e dossel contínuo: uma paisagem típica da Amazônia.
+            Use os controles para assistir.
+          </p>
+        </div>
+
+        <figure class="card figura-video">
+          <video controls preload="none" poster="img/floresta-amanhecer.svg" width="960" height="540">
+            <source src="media/video-fundo.mp4" type="video/mp4">
+            Seu navegador não consegue exibir o vídeo.
+            <a href="media/video-fundo.mp4">Baixe o arquivo</a>.
+          </video>
+          <figcaption>
+            Vídeo aéreo usado também como fundo da página inicial. Duração
+            aproximada de 10 segundos, sem som.
+          </figcaption>
         </figure>
       </div>
     </section>
 
-    <section>
-      <h2>Som da floresta</h2>
-      <figure class="card estreito">
-        <figcaption>Som sintetizado de vento e pássaros (10 segundos).</figcaption>
-        <audio controls src="media/floresta.wav">Seu navegador não suporta áudio. <a href="media/floresta.wav">Baixe o arquivo</a>.</audio>
-        <details><summary>Descrição do áudio</summary><p>Vento suave entre as folhas, com pequenos cantos agudos de pássaros.</p></details>
-      </figure>
+    <!-- Áudio ambiente -->
+    <section class="secao" id="som" aria-labelledby="som-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Som</p>
+          <h2 id="som-titulo">Som ambiente da mata</h2>
+        </div>
+
+        <figure class="card figura-audio">
+          <figcaption>
+            Gravação de aproximadamente 10 segundos com vento suave entre as
+            folhas e cantos de pássaros.
+          </figcaption>
+          <audio controls src="media/som-floresta.wav">
+            Seu navegador não suporta áudio.
+            <a href="media/som-floresta.wav">Baixe o arquivo</a>.
+          </audio>
+          <details>
+            <summary>Descrição do áudio</summary>
+            <p>
+              O som começa com um ruído grave, semelhante ao vento passando pelas
+              folhas, e recebe pequenos cantos agudos de pássaros em intervalos
+              irregulares. Não há vozes nem música.
+            </p>
+          </details>
+        </figure>
+      </div>
     </section>
 
-    <!-- Próximo passo: conduz o visitante pelo site -->
-    <section>
-      <p class="acoes"><a class="botao" href="contato.html">Próximo: Contato</a></p>
+    <!-- Créditos das imagens -->
+    <section class="secao secao-alt" id="creditos" aria-labelledby="creditos-titulo">
+      <div class="container">
+        <div class="secao-cabeca">
+          <p class="etiqueta">Créditos</p>
+          <h2 id="creditos-titulo">Origem das imagens</h2>
+          <p class="secao-lead">
+            As fotos do projeto são de uso educacional. As imagens de terceiros
+            estão no Wikimedia Commons com licenças livres.
+          </p>
+        </div>
+
+        <ul class="card lista-creditos">
+          <li>
+            <strong>Castanheira:</strong> mauroguanandi, CC BY 2.0,
+            <a href="https://commons.wikimedia.org/wiki/File:%22Bertholetia_excelsa%22_Castanha-do-Par%C3%A1_Brazil-nuts_tree_2.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+          </li>
+          <li>
+            <strong>Seringueira:</strong> Vyacheslav Argenberg, CC BY 4.0,
+            <a href="https://commons.wikimedia.org/wiki/File:Koh_Chang,_Thailand,_Rubber_tree,_Latex.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+          </li>
+          <li>
+            <strong>Ipê-amarelo:</strong> Forest &amp; Kim Starr, CC BY 3.0,
+            <a href="https://commons.wikimedia.org/wiki/File:Starr_080716-9311_Tabebuia_serratifolia.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+          </li>
+          <li>
+            <strong>Mogno:</strong> Ken Lund, CC BY-SA 2.0,
+            <a href="https://commons.wikimedia.org/wiki/File:Swietenia_macrophylla_(51130674584).jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a>.
+          </li>
+          <li><strong>Açaizal, esquema da castanheira, ilustrações, vídeo e som:</strong> produzidos para este projeto.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="secao">
+      <div class="container">
+        <p class="acoes">
+          <a class="botao" href="contato.html">Próximo: contato</a>
+        </p>
+      </div>
     </section>
   </main>
 
-  <!-- RODAPÉ: identificação do projeto, contato e créditos -->
   <footer class="rodape">
-    <p><strong>Guardiões da Floresta</strong> – Projeto de Introdução ao Desenvolvimento Web (UNEMAT, 2026.2).</p>
-    <!-- PREENCHER: nomes de todos os integrantes do grupo -->
-    <p>Discente: Elielson Junior.</p>
-    <p>Dúvidas e sugestões: <a href="contato.html">página de contato</a>.</p>
+    <div class="container rodape-grade">
+      <div>
+        <p class="rodape-marca">Guardiões da Floresta</p>
+        <p class="rodape-texto">
+          Projeto da disciplina Introdução ao Desenvolvimento Web
+          (FACET-SNP-319), UNEMAT, 2026.2.
+        </p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Equipe</h2>
+        <p class="rodape-texto">Elielson de Almeida Freitas Junior</p>
+        <p class="rodape-texto">Discente responsável pelo projeto</p>
+      </div>
+      <div>
+        <h2 class="rodape-titulo">Navegação</h2>
+        <ul class="rodape-links">
+          <li><a href="index.html">Início</a></li>
+          <li><a href="especies.html">Espécies</a></li>
+          <li><a href="manejo.html">Manejo florestal</a></li>
+          <li><a href="contato.html">Contato</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="rodape-creditos container">
+      © 2026 Guardiões da Floresta · Imagens: acervo do projeto e Wikimedia Commons
+      (créditos acima).
+    </p>
   </footer>
+
+  <a class="voltar-topo" id="voltar-topo" href="#conteudo" aria-label="Voltar ao início da página">
+    <span aria-hidden="true">↑</span>
+  </a>
 </body>
 </html>
