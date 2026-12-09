@@ -67,7 +67,7 @@ Todas estão no arquivo `js/main.js`, usam eventos e manipulam o DOM, e tratam e
 | --- | --- | --- | --- | --- |
 | Filtro de espécies | `especies.html` | digitação no campo de busca e clique nos botões de categoria | normaliza o texto (remove acentos), percorre os cinco cartões com repetição e compara texto e categoria | mostra/esconde cartões, atualiza a contagem e exibe mensagem de "nenhuma espécie" |
 | Calculadora de área basal | `manejo.html` | envio do formulário | converte vírgula/ponto em número, valida DAP (1 a 500 cm) e quantidade (1 a 100 000), calcula `g = π × DAP² ÷ 40 000` e o total, compara com o diâmetro mínimo de 50 cm | exibe o resultado formatado em pt-BR e a mensagem de erro de cada campo |
-| Validação do formulário | `contato.html` | envio, digitação e botão Limpar | verifica nome, e-mail, assunto, mensagem e concordância com regras próprias | mostra erro em cada campo, foca o primeiro campo inválido e exibe mensagem de sucesso |
+| Validação e envio do formulário | `contato.html` | envio, digitação e botão Limpar | verifica nome, e-mail, assunto, mensagem e concordância; envia os dados validados ao endereço configurado pelo FormSubmit | mostra erro em cada campo, foca o primeiro campo inválido e informa sucesso ou falha no envio |
 | Menu responsivo | todas | clique no botão "Menu" | alterna o estado aberto/fechado | abre/fecha o menu e atualiza `aria-expanded` |
 | Vídeo de fundo | `index.html` | carregamento do arquivo | verifica suporte e preferência por menos movimento | mostra o vídeo apenas quando começa a tocar; se falhar, mantém a ilustração |
 | Retorno ao topo | todas | rolagem | compara a posição da página | mostra ou esconde o botão fixo |

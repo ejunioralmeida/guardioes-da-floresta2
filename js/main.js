@@ -404,15 +404,60 @@ function iniciarContato() {
     }
 
     const nome = document.getElementById("nome").value.trim();
-    // O reset apaga campos e mensagens; por isso ele vem antes do aviso final
-    formulario.reset();
-    atualizarContador();
+    const botaoEnviar = formulario.querySelector('button[type="submit"]');
+    const dados = new FormData(formulario);
+    dados.set("_replyto", document.getElementById("email").value.trim());
 
-    retorno.textContent =
-      "Obrigado, " + nome + "! Os dados foram conferidos. Como este é um projeto " +
-      "acadêmico, nada foi enviado.";
-    retorno.classList.add("sucesso");
-    retorno.classList.remove("alerta");
+    if (botaoEnviar) {
+      botaoEnviar.disabled = true;
+      botaoEnviar.textContent = "Enviando...";
+    }
+
+    retorno.textContent = "Enviando sua mensagem...";
+    retorno.classList.remove("alerta", "sucesso");
+
+    fetch("https://formsubmit.co/ajax/junior.almeidaxv@gmail.com", {
+      method: "POST",
+      headers: {
+        "Accept": "application/json"
+      },
+      body: dados
+    })
+      .then(function (resposta) {
+        if (!resposta.ok) {
+          throw new Error("Falha ao enviar");
+        }
+        return resposta.json();
+      })
+      .then(function (resultado) {
+        if (
+          resultado.success === true ||
+          resultado.success === "true" ||
+          resultado.success === "message sent"
+        ) {
+          formulario.reset();
+          atualizarContador();
+          retorno.textContent =
+            "Obrigado, " + nome + "! Sua mensagem foi enviada para " +
+            "junior.almeidaxv@gmail.com.";
+          retorno.classList.add("sucesso");
+          retorno.classList.remove("alerta");
+        } else {
+          throw new Error("Resposta inesperada do serviço");
+        }
+      })
+      .catch(function () {
+        retorno.textContent =
+          "Não foi possível enviar agora. Tente novamente em alguns instantes.";
+        retorno.classList.add("alerta");
+        retorno.classList.remove("sucesso");
+      })
+      .finally(function () {
+        if (botaoEnviar) {
+          botaoEnviar.disabled = false;
+          botaoEnviar.textContent = "Enviar mensagem";
+        }
+      });
   });
 
   // Ao digitar, a mensagem antiga some e o erro do campo é limpo
